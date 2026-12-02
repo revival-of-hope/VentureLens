@@ -1,0 +1,36 @@
+{
+  "mode": "forward",
+  "status": "trained",
+  "tasks": {
+    "regression": {
+      "status": "trained",
+      "features": [
+        "log_revenue",
+        "log_assets",
+        "company_age",
+        "zero_revenue",
+        "cash_asset_ratio"
+      ],
+      "diagnostics_file": "regression_diagnostics.json"
+    },
+    "classification": {
+      "status": "trained",
+      "features": [
+        "log_revenue",
+        "log_assets",
+        "company_age",
+        "zero_revenue",
+        "cash_asset_ratio"
+      ],
+      "diagnostics_file": "classification_diagnostics.json"
+    }
+  },
+  "seed": 42,
+  "limits": [
+    "仅SEC众筹披露企业，不代表全部初创企业",
+    "相关关联不是因果，不预测倒闭/融资/估值",
+    "不提供未经验证的个体预测区间",
+    "跨年金额为名义USD"
+  ],
+  "retrospective_notice": "备用方案的prior和recent同时公开，只能解释历史关联，不能实时预测。"
+}

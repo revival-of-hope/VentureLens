@@ -1,0 +1,91 @@
+{
+  "mode": "forward",
+  "pairs": 1375,
+  "companies": 764,
+  "split": {
+    "validation_start": "2023-01-01T00:00:00",
+    "test_start": "2024-07-01T00:00:00",
+    "unit": "整季度时间块",
+    "purged": 499,
+    "rule": "60/20/20季度数；标签披露严格早于后续阶段起点"
+  },
+  "tasks": {
+    "regression": {
+      "passed": true,
+      "reasons": [],
+      "n": 1327,
+      "companies": 741,
+      "split_n": {
+        "train": 416,
+        "validation": 206,
+        "test": 218,
+        "purged": 487
+      },
+      "classes": {},
+      "parameters": 7,
+      "features": [
+        "log_revenue",
+        "log_assets",
+        "company_age",
+        "cash_asset_ratio",
+        "debt_asset_ratio",
+        "zero_revenue"
+      ],
+      "feature_missing": {
+        "log_revenue": 0.0014545454545454545,
+        "log_assets": 0.0036363636363636364,
+        "company_age": 0.0,
+        "cash_asset_ratio": 0.025454545454545455,
+        "debt_asset_ratio": 0.028363636363636365,
+        "zero_revenue": 0.0014545454545454545
+      }
+    },
+    "classification": {
+      "passed": false,
+      "reasons": [
+        "train少数类<70"
+      ],
+      "n": 1328,
+      "companies": 742,
+      "split_n": {
+        "train": 417,
+        "validation": 206,
+        "test": 218,
+        "purged": 487
+      },
+      "classes": {
+        "train": {
+          "0": 352,
+          "1": 65
+        },
+        "validation": {
+          "0": 186,
+          "1": 20
+        },
+        "test": {
+          "0": 189,
+          "1": 29
+        }
+      },
+      "parameters": 7,
+      "features": [
+        "log_revenue",
+        "log_assets",
+        "company_age",
+        "cash_asset_ratio",
+        "debt_asset_ratio",
+        "zero_revenue"
+      ],
+      "feature_missing": {
+        "log_revenue": 0.0014545454545454545,
+        "log_assets": 0.0036363636363636364,
+        "company_age": 0.0,
+        "cash_asset_ratio": 0.025454545454545455,
+        "debt_asset_ratio": 0.028363636363636365,
+        "zero_revenue": 0.0014545454545454545
+      }
+    }
+  },
+  "removed_features": {},
+  "passed": false
+}

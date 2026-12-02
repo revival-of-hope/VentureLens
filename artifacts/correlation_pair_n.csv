@@ -1,0 +1,8 @@
+field,revenue_usd,revenue_growth,net_margin,cash_asset_ratio,debt_asset_ratio,roa,asset_turnover
+revenue_usd,4340,2820,3277,4186,4179,4222,4222
+revenue_growth,2820,2820,2738,2776,2770,2797,2797
+net_margin,3277,2738,3277,3218,3208,3246,3246
+cash_asset_ratio,4186,2776,3218,4195,4158,4189,4180
+debt_asset_ratio,4179,2770,3208,4158,4189,4185,4175
+roa,4222,2797,3246,4189,4185,4232,4222
+asset_turnover,4222,2797,3246,4180,4175,4222,4222

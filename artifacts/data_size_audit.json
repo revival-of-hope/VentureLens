@@ -1,0 +1,44 @@
+{
+  "bytes": 6472914,
+  "limit": 10000000,
+  "passed": true,
+  "files": [
+    {
+      "path": "data_dictionary.csv",
+      "bytes": 7411
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 28148
+    },
+    {
+      "path": "processed\\company_year.csv",
+      "bytes": 3173309
+    },
+    {
+      "path": "processed\\model_samples.csv",
+      "bytes": 371781
+    },
+    {
+      "path": "processed\\model_sensitivity_samples.csv",
+      "bytes": 856037
+    },
+    {
+      "path": "source\\audit_context.json",
+      "bytes": 151634
+    },
+    {
+      "path": "source\\form_c_disclosure.csv",
+      "bytes": 758156
+    },
+    {
+      "path": "source\\form_c_issuer_information.csv",
+      "bytes": 667470
+    },
+    {
+      "path": "source\\form_c_submission.csv",
+      "bytes": 458968
+    }
+  ],
+  "python": "3.13.7"
+}

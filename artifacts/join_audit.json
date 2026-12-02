@@ -1,0 +1,46 @@
+{
+  "duplicates": {
+    "FORM_C_SUBMISSION": {
+      "input": 32567,
+      "exact_duplicates": 0,
+      "conflict_rows": 0
+    },
+    "FORM_C_ISSUER_INFORMATION": {
+      "input": 32567,
+      "exact_duplicates": 0,
+      "conflict_rows": 0
+    },
+    "FORM_C_DISCLOSURE": {
+      "input": 32567,
+      "exact_duplicates": 0,
+      "conflict_rows": 0
+    }
+  },
+  "joins": {
+    "FORM_C_ISSUER_INFORMATION": {
+      "both": 32567,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "FORM_C_DISCLOSURE": {
+      "both": 32567,
+      "left_only": 0,
+      "right_only": 0
+    }
+  },
+  "merged_rows": 32567,
+  "rebuild_mode": "submitted_source",
+  "source_subset_rows": 6389,
+  "source_subset_joins": {
+    "FORM_C_ISSUER_INFORMATION": {
+      "both": 6389,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "FORM_C_DISCLOSURE": {
+      "both": 6389,
+      "left_only": 0,
+      "right_only": 0
+    }
+  }
+}

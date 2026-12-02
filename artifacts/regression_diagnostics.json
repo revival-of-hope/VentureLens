@@ -1,0 +1,40 @@
+{
+  "covariance": "cluster",
+  "train_adjusted_r2": 0.7001518234285484,
+  "bp_lm": 55.74841597696978,
+  "bp_pvalue": 9.156033433299388e-11,
+  "rank": 6,
+  "parameters": 6,
+  "vif": {
+    "log_revenue": 9.646763752354511,
+    "log_assets": 1.39252867817999,
+    "company_age": 1.1028301608583193,
+    "zero_revenue": 8.694393563323601,
+    "cash_asset_ratio": 1.111220790655688
+  },
+  "prediction_scale": "直接expm1为条件几何尺度估计；不作为美元条件均值；UI不展示未经验证预测区间",
+  "train_test_overlapping_companies": 27,
+  "split_ranges": {
+    "train": {
+      "n": 418,
+      "companies": 302,
+      "baseline_min": "2019-03-25",
+      "baseline_max": "2021-12-30",
+      "label_max": "2022-12-28"
+    },
+    "validation": {
+      "n": 209,
+      "companies": 209,
+      "baseline_min": "2023-01-30",
+      "baseline_max": "2023-12-22",
+      "label_max": "2024-06-27"
+    },
+    "test": {
+      "n": 220,
+      "companies": 214,
+      "baseline_min": "2024-07-19",
+      "baseline_max": "2025-12-05",
+      "label_max": "2026-09-28"
+    }
+  }
+}

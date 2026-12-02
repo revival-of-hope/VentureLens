@@ -1,0 +1,76 @@
+[
+  {
+    "task": "regression",
+    "variant": "age_0_5",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "winsor_train_1_99",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "train_median_missing_indicators",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "exclude_small_revenue_base",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "age_unrestricted",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "latest_label_version",
+    "status": "evaluated"
+  },
+  {
+    "task": "regression",
+    "variant": "unseen_cik_future",
+    "status": "insufficient_or_failed",
+    "reason": "测试样本<50"
+  },
+  {
+    "task": "classification",
+    "variant": "age_0_5",
+    "status": "insufficient_or_failed",
+    "reason": "train少数类<60;validation少数类<20;test少数类<20"
+  },
+  {
+    "task": "classification",
+    "variant": "winsor_train_1_99",
+    "status": "evaluated"
+  },
+  {
+    "task": "classification",
+    "variant": "train_median_missing_indicators",
+    "status": "insufficient_or_failed",
+    "reason": "train分类少数类预算不足"
+  },
+  {
+    "task": "classification",
+    "variant": "exclude_small_revenue_base",
+    "status": "evaluated"
+  },
+  {
+    "task": "classification",
+    "variant": "age_unrestricted",
+    "status": "evaluated"
+  },
+  {
+    "task": "classification",
+    "variant": "latest_label_version",
+    "status": "evaluated"
+  },
+  {
+    "task": "classification",
+    "variant": "unseen_cik_future",
+    "status": "insufficient_or_failed",
+    "reason": "测试样本<50;train少数类<60;validation少数类<20;test少数类<20"
+  }
+]

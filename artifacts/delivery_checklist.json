@@ -1,0 +1,16 @@
+{
+  "tests": 33,
+  "failures": 0,
+  "errors": 0,
+  "data_bytes": 6472914,
+  "processed_hashes_identical": true,
+  "pdf_pages": 5,
+  "pdf_visual_check": "逐页及全页缩略图检查：无裁切、重叠或孤立标题",
+  "local_server": "http://127.0.0.1:8501",
+  "remaining": [
+    "币种及附件财务报表完整核验",
+    "课堂具体模型清单与真实团队分工",
+    "PPT和视频留到最后",
+    "公开远程仓库由用户完成"
+  ]
+}

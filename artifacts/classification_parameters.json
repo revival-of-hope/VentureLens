@@ -1,0 +1,69 @@
+{
+  "features": [
+    "log_revenue",
+    "log_assets",
+    "company_age",
+    "zero_revenue",
+    "cash_asset_ratio"
+  ],
+  "median": {},
+  "bounds": {},
+  "mean": {
+    "log_revenue": 9.540046992534515,
+    "log_assets": 12.637580379898536,
+    "company_age": 3.622250970245796,
+    "zero_revenue": 0.2243436754176611,
+    "cash_asset_ratio": 0.4715886222044334
+  },
+  "std": {
+    "log_revenue": 5.524970205016343,
+    "log_assets": 1.9767878269476313,
+    "company_age": 2.1264849017721663,
+    "zero_revenue": 0.41714936260020374,
+    "cash_asset_ratio": 0.3885616338362994
+  },
+  "indicators": [],
+  "impute": false,
+  "columns": [
+    "log_revenue",
+    "log_assets",
+    "company_age",
+    "zero_revenue",
+    "cash_asset_ratio"
+  ],
+  "ranges": {
+    "log_revenue": [
+      0.0,
+      16.84812470595009
+    ],
+    "log_assets": [
+      2.8094026953624978,
+      18.49837300842028
+    ],
+    "company_age": [
+      0.010951628027954031,
+      9.867416853186581
+    ],
+    "zero_revenue": [
+      0.0,
+      1.0
+    ],
+    "cash_asset_ratio": [
+      0.0,
+      2.661738551636683
+    ]
+  },
+  "coefficients": [
+    -1.797289241747242,
+    1.0132487693595227,
+    0.0037100429760410056,
+    0.025716396190351393,
+    0.5325930112499925,
+    0.056010919479614334
+  ],
+  "task": "classification",
+  "threshold": 0.25,
+  "C": 1.0,
+  "mode": "forward",
+  "training_n": 419
+}

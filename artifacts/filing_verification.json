@@ -1,0 +1,215 @@
+{
+  "requested": 5,
+  "observed": 5,
+  "results": [
+    {
+      "cik": "0000732935",
+      "accession": "0000732935-23-000002",
+      "directory": "https://www.sec.gov/Archives/edgar/data/732935/000073293523000002/",
+      "status": "financial_xml_fields_matched",
+      "checks": {
+        "revenue": {
+          "xml_raw": "2031903.00",
+          "processed": 2031903.0,
+          "match": true
+        },
+        "net_income": {
+          "xml_raw": "-450656.00",
+          "processed": -450656.0,
+          "match": true
+        },
+        "assets": {
+          "xml_raw": "4609813.00",
+          "processed": 4609813.0,
+          "match": true
+        }
+      },
+      "currency": "未核验",
+      "xml_url": "https://www.sec.gov/Archives/edgar/data/732935/000073293523000002/primary_doc.xml",
+      "xml_sha256": "19bdb84b49ee472531c39bc31acfbefda6226ddf15f9be70619d6292b7037762",
+      "period_candidates": [
+        [
+          "PERIOD",
+          "09-30-2022"
+        ]
+      ],
+      "period_end": "2022-09-30",
+      "period_verified": true,
+      "currency_candidates": {},
+      "attachment_unit_checks": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/732935/000073293523000002/formcar.pdf",
+          "error": "HTTPSConnectionPool(host='www.sec.gov', port=443): Max retries exceeded with url: /Archives/edgar/data/732935/000073293523000002/formcar.pdf (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+        }
+      ],
+      "note": "XML数值/财年抽查及附件明确单位检索；单位命中需人工核对上下文，未确认为完整币种核验，不代表审计。"
+    },
+    {
+      "cik": "0000797046",
+      "accession": "0000797046-24-000004",
+      "directory": "https://www.sec.gov/Archives/edgar/data/797046/000079704624000004/",
+      "status": "financial_xml_fields_matched",
+      "checks": {
+        "revenue": {
+          "xml_raw": "72141679.00",
+          "processed": 72141679.0,
+          "match": true
+        },
+        "net_income": {
+          "xml_raw": "324013.00",
+          "processed": 324013.0,
+          "match": true
+        },
+        "assets": {
+          "xml_raw": "40742315.00",
+          "processed": 40742315.0,
+          "match": true
+        }
+      },
+      "currency": "未核验",
+      "xml_url": "https://www.sec.gov/Archives/edgar/data/797046/000079704624000004/primary_doc.xml",
+      "xml_sha256": "88d256b3818f5639e71cb68cd87a663efef7b570881ebda4868fb32809b66433",
+      "period_candidates": [
+        [
+          "PERIOD",
+          "05-01-2024"
+        ]
+      ],
+      "period_end": "2024-05-01",
+      "period_verified": true,
+      "currency_candidates": {},
+      "attachment_unit_checks": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/797046/000079704624000004/eei.pdf",
+          "error": "HTTPSConnectionPool(host='www.sec.gov', port=443): Max retries exceeded with url: /Archives/edgar/data/797046/000079704624000004/eei.pdf (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+        }
+      ],
+      "note": "XML数值/财年抽查及附件明确单位检索；单位命中需人工核对上下文，未确认为完整币种核验，不代表审计。"
+    },
+    {
+      "cik": "0001850281",
+      "accession": "0000891839-22-000005",
+      "directory": "https://www.sec.gov/Archives/edgar/data/1850281/000089183922000005/",
+      "status": "financial_xml_fields_matched",
+      "checks": {
+        "revenue": {
+          "xml_raw": "276314.34",
+          "processed": 276314.34,
+          "match": true
+        },
+        "net_income": {
+          "xml_raw": "-391256.45",
+          "processed": -391256.45,
+          "match": true
+        },
+        "assets": {
+          "xml_raw": "507084.34",
+          "processed": 507084.34,
+          "match": true
+        }
+      },
+      "currency": "未核验",
+      "xml_url": "https://www.sec.gov/Archives/edgar/data/1850281/000089183922000005/primary_doc.xml",
+      "xml_sha256": "7f540f721e293d9e21728320a12f059df442e74544a2428a8d1cd704e4e2de6d",
+      "period_candidates": [
+        [
+          "PERIOD",
+          "12-31-2021"
+        ]
+      ],
+      "period_end": "2021-12-31",
+      "period_verified": true,
+      "currency_candidates": {},
+      "attachment_unit_checks": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1850281/000089183922000005/allibelleformcar.pdf",
+          "error": "HTTPSConnectionPool(host='www.sec.gov', port=443): Max retries exceeded with url: /Archives/edgar/data/1850281/000089183922000005/allibelleformcar.pdf (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))"
+        }
+      ],
+      "note": "XML数值/财年抽查及附件明确单位检索；单位命中需人工核对上下文，未确认为完整币种核验，不代表审计。"
+    },
+    {
+      "cik": "0001798341",
+      "accession": "0000897069-22-000264",
+      "directory": "https://www.sec.gov/Archives/edgar/data/1798341/000089706922000264/",
+      "status": "financial_xml_fields_matched",
+      "checks": {
+        "revenue": {
+          "xml_raw": "701366.00",
+          "processed": 701366.0,
+          "match": true
+        },
+        "net_income": {
+          "xml_raw": "-805603.00",
+          "processed": -805603.0,
+          "match": true
+        },
+        "assets": {
+          "xml_raw": "214071.00",
+          "processed": 214071.0,
+          "match": true
+        }
+      },
+      "currency": "未核验",
+      "xml_url": "https://www.sec.gov/Archives/edgar/data/1798341/000089706922000264/primary_doc.xml",
+      "xml_sha256": "7dfa990f00af0f265b74706ce17231ec17ffb6910e61ca00e55ad838d0454b77",
+      "period_candidates": [
+        [
+          "PERIOD",
+          "12-31-2021"
+        ]
+      ],
+      "period_end": "2021-12-31",
+      "period_verified": true,
+      "currency_candidates": {},
+      "attachment_unit_checks": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1798341/000089706922000264/amplio.pdf",
+          "pages": 27,
+          "explicit_unit_hits": [],
+          "sha256": "2393b8ab248e4aa576c9cef04036c21d0cadeb08a8e56dde1c3d47a87b0cad75"
+        }
+      ],
+      "note": "XML数值/财年抽查及附件明确单位检索；单位命中需人工核对上下文，未确认为完整币种核验，不代表审计。"
+    },
+    {
+      "cik": "0001839828",
+      "accession": "0000905718-21-000647",
+      "directory": "https://www.sec.gov/Archives/edgar/data/1839828/000090571821000647/",
+      "status": "financial_xml_fields_matched",
+      "checks": {
+        "revenue": {
+          "xml_raw": "0.00",
+          "processed": 0.0,
+          "match": true
+        },
+        "net_income": {
+          "xml_raw": "0.00",
+          "processed": 0.0,
+          "match": true
+        },
+        "assets": {
+          "xml_raw": "0.00",
+          "processed": 0.0,
+          "match": true
+        }
+      },
+      "currency": "未核验",
+      "xml_url": "https://www.sec.gov/Archives/edgar/data/1839828/000090571821000647/primary_doc.xml",
+      "xml_sha256": "f8344f6af12fc942ed71a4114c81e3151b85b8d95ddc2396a1f871f6b9f90ee6",
+      "period_candidates": [
+        [
+          "PERIOD",
+          "12-31-2020"
+        ]
+      ],
+      "period_end": "2020-12-31",
+      "period_verified": true,
+      "currency_candidates": {},
+      "attachment_unit_checks": [],
+      "note": "XML数值/财年抽查及附件明确单位检索；单位命中需人工核对上下文，未确认为完整币种核验，不代表审计。"
+    }
+  ],
+  "fully_verified": 0,
+  "note": "未完成币种/财年/附件核对者不宣称完整核验。"
+}

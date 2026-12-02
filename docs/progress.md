@@ -1,0 +1,121 @@
+# 实施记录
+
+## A 数据获取 · 2026-12-02T08:06:38.182596+00:00
+
+请求范围 2022Q1–2026Q3；成功/缓存 0，缺失 19。
+
+错误：ProxyError: HTTPSConnectionPool(host='www.sec.gov', port=443): Max retries exceeded with url: /data-research/sec-markets-data/crowdfunding-offerings-data-sets (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=7892): Failed to establish a new connection: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。")))；原始 ZIP 保留 .cache/sec/。
+
+## A 数据获取 · 2026-12-02T08:08:14.964904+00:00
+
+请求范围 2022Q1–2026Q3；成功/缓存 19，缺失 0。
+
+错误：无；原始 ZIP 保留 .cache/sec/。
+
+## A 数据获取 · 2026-12-02T08:12:20.273850+00:00
+
+请求范围 2019Q1–2026Q3；成功/缓存 19，缺失 12。
+
+错误：HTTPSConnectionPool(host='www.sec.gov', port=443): Max retries exceeded with url: /files/dera/data/crowdfunding-offerings-data-sets/2019q1_cf.zip (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))；原始 ZIP 保留 .cache/sec/。
+
+## A 数据获取 · 2026-12-02T08:13:33.185904+00:00
+
+请求范围 2019Q1–2026Q3；成功/缓存 31，缺失 0。
+
+错误：无；原始 ZIP 保留 .cache/sec/。
+
+## A 原始申报抽查 · 2026-12-02T08:17:53.866810+00:00
+
+命令 verify-filings；抽查 5 家，XML字段匹配 5；完整币种/财年核验0，原因见filing_verification.json。
+
+## A 数据获取 · 2026-12-02T08:21:30.262855+00:00
+
+请求范围 2019Q1–2026Q3；成功/缓存 31，缺失 0。
+
+错误：无；原始 ZIP 保留 .cache/sec/。
+
+## B 清洗与指标 · 2026-12-02T08:22:19.485983+00:00
+
+公司财年 4971，独立CIK 2809，初创财年 4350；前瞻配对 1375；最终模式 forward，闸门 True。
+
+命令：prepare；数据字节 6316218。
+
+## C 探索分析 · 2026-12-02T08:22:22.441245+00:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## C 统计模型 · 2026-12-02T08:22:24.621529+00:00
+
+命令：train；状态 partial_or_failed。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "failed", "error": "TypeError: bool"}}。
+
+## C 统计模型 · 2026-12-02T08:23:15.214452+00:00
+
+命令：train；状态 trained。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "classification_diagnostics.json"}}。
+
+## A 数据获取 · 2026-12-02T08:29:23.914091+00:00
+
+请求范围 2019Q1–2026Q3；成功/缓存 31，缺失 0。
+
+错误：无；原始 ZIP 保留 .cache/sec/。
+
+## B 清洗与指标 · 2026-12-02T08:30:09.512515+00:00
+
+公司财年 4971，独立CIK 2809，初创财年 4350；前瞻配对 1375；最终模式 forward，闸门 True。
+
+命令：prepare；数据字节 6467852。
+
+## C 探索分析 · 2026-12-02T08:30:12.974550+00:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## C 统计模型 · 2026-12-02T08:30:22.654651+00:00
+
+命令：train；状态 trained。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "classification_diagnostics.json"}}。
+
+## B 清洗与指标 · 2026-12-02T08:33:00.060761+00:00
+
+公司财年 4971，独立CIK 2809，初创财年 4350；前瞻配对 1375；最终模式 forward，闸门 True。
+
+命令：prepare；数据字节 6467852。
+
+## C 探索分析 · 2026-12-02T08:33:03.280135+00:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## C 统计模型 · 2026-12-02T08:33:13.356746+00:00
+
+命令：train；状态 trained。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "trained", "features": ["log_revenue", "log_assets", "company_age", "zero_revenue", "cash_asset_ratio"], "diagnostics_file": "classification_diagnostics.json"}}。
+
+## C 探索分析 · 2026-12-02T08:34:22.144804+00:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## A 原始申报抽查 · 2026-12-02T08:34:42.936942+00:00
+
+命令 verify-filings；抽查 5 家，XML字段匹配 5；完整币种/财年核验0，原因见filing_verification.json。
+
+## C 探索分析 · 2026-12-02T08:35:46.913757+00:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## D 五页原型与E交付验证 · 2026-12-02T16:38:18.160638+08:00
+
+完整测试：python -m pytest code/tests -q --junitxml=artifacts/test_results.xml；32 passed，0 failed。Streamlit AppTest需本机回环套接字，沙箱socketpair阻塞后使用获批权限运行。
+
+离线重建：python code/venturelens_cli.py all --offline --from-source；三个processed CSV的SHA256全部与ZIP构建一致。最终数据6,472,914 bytes <10,000,000。company_year 4,971行 / 2,809 CIK；初创4,350公司财年 / 2,568 CIK；主前瞻1,375对。模型训练/验证/测试分别为回归418/209/220、分类419/209/220。
+
+已修复审查发现：bootstrap使用冻结0.25阈值；评估按选中公司财年对齐并排除同日版本歧义；后续披露按公司财年识别；2021–2024固定72家连续披露；精简源重建审计上下文；截面每CIK同年只取末次期末。
+
+报告：python code/venturelens_cli.py report；5页PDF，渲染后逐页检查。只读审查未发现主模型明确未来特征泄漏。真实XML抽查5家公司15项财务数值和5个财年匹配；币种完整核验仍为0，附件存在TLS下载失败/无明确单位文本。
+
+模型不能宣称优于基准：OLS log R² 0.7485但美元MAE 1,497,125高于持平1,135,828；分类AUC 0.5431、Brier0.1209高于常数0.1150。
+
+依赖：Python3.13.7，实际安装版本锁定requirements.txt。原始venv ensurepip不可用，通过python -m pip --python .venv安装。未生成PPT/视频，未远程公开；下一步为用户核对团队/课堂清单及币种原件。
+
+## C 探索分析 · 2026-12-02T16:38:26.580111+08:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## E 最终补充检查 · 2026-12-02T16:44:08.389852+08:00
+
+新增迟报部署反例及停止估计逻辑，显示基线对应真实观察期，并在测试Brier未优于常数基准时显式警告概率可靠性不足。完整pytest重新运行：33项、失败0、错误0。数据+artifacts所有文件合计约8.60 MB，亦小于10,000,000 bytes。原始ZIP、.venv和.env均忽略，不加入本地提交。
