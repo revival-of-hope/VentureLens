@@ -1,5 +1,5 @@
 {
-  "tests": 33,
+  "tests": 44,
   "failures": 0,
   "errors": 0,
   "data_bytes": 6472914,
@@ -12,5 +12,11 @@
     "课堂具体模型清单与真实团队分工",
     "PPT和视频留到最后",
     "公开远程仓库由用户完成"
-  ]
+  ],
+  "ui_pages": [
+    "经营概览",
+    "企业研究",
+    "模型表现"
+  ],
+  "ui_verification": "interface_verification.json"
 }

@@ -43,3 +43,27 @@ def blocked_model_card():
 def late_report():
     d=reports().iloc[0].copy();d['filing_date']=pd.Timestamp('2024-02-01')
     return d
+
+def interface_panel():
+    from venturelens.metrics import compute_metrics
+    d=compute_metrics(pd.concat([financial_rows()]*8,ignore_index=True))
+    d['cik']=[str(i+1).zfill(10) for i in range(len(d))]
+    d['name']=[f'图表测试企业{i+1}' for i in range(len(d))]
+    return d
+
+def model_view_artifacts(destination,mode='forward',inference=True):
+    """用真实评估文件检查显示分支，模拟状态仅保留在测试目录。"""
+    import json
+    import shutil
+    from pathlib import Path
+    source=Path(__file__).resolve().parents[3]/'artifacts'
+    for name in ['model_card.json','model_metrics.csv','model_coefficients.csv',
+                 'classification_predictions.csv','classification_diagnostics.json',
+                 'regression_predictions.csv','regression_diagnostics.json']:
+        shutil.copyfile(source/name,destination/name)
+    card=json.loads((destination/'model_card.json').read_text(encoding='utf-8'))
+    card['mode']=mode
+    (destination/'model_card.json').write_text(json.dumps(card),encoding='utf-8')
+    if not inference:
+        d=pd.read_csv(destination/'model_coefficients.csv');d['inference_reliable']=False
+        d.to_csv(destination/'model_coefficients.csv',index=False)
