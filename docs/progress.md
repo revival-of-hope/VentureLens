@@ -129,3 +129,17 @@
 浏览器检查桌面与390px窄屏，窄屏内容宽390px、视窗390px；指标并排。修复可比区间遮挡圆点及概率图默认trace图例。审查的3项Important与2项Minor均复核关闭：回顾标签、缺曲线、参数区间暂缺、趋势有效N、年度文字。
 
 真实数据仍为4,971公司财年、2,809公司，data目录6,472,914 bytes。完整44项测试通过记录见test_results.xml；包含三页、零表格、文案扫描、时点对齐及边界。下一步为用户体验这版页面；PPT/视频继续留待最后。
+
+## Docker与uv运行交付 · 2026-12-02T18:11:57.448456+08:00
+
+依赖迁移到pyproject.toml与uv.lock；uv0.9.28、Python3.13.7，锁文件解析61个包。应用运行依赖、pytest开发依赖和PDF可选依赖分别管理，移除requirements.txt。Docker多阶段构建固定官方Python/uv镜像digest，runtime按锁安装45个包，附带MIT LICENSE；普通用户10001、只读根目录、/tmp临时目录、127.0.0.1端口和健康检查。
+
+真实命令：uv lock；uv sync --locked --all-extras；uv lock --check --offline --cache-dir .cache/uv --quiet；uv run --frozen --no-sync --cache-dir .cache/uv pytest code/tests -q --tb=short --junitxml=artifacts/test_results.xml（44 passed，82.24秒）；docker build --target test -t venturelens:test --progress plain .（44 passed，11.66秒）；docker compose up --build -d --wait（exit 0，healthy）。
+
+首次本机同步因旧Streamlit占用wrapt.pyd失败；停止原本机服务后同步成功，8501交由容器。首次Linux测试发现干净构建缺少tmp父目录，修复tests/conftest.py后44项全部通过。Docker引擎连接和依赖下载在获批权限下执行。代码审查无Critical/Important；许可文件建议已修复。
+
+容器读取4,971公司财年、2,809公司；data目录6,472,914 bytes，三份processed CSV与宿主SHA256全部一致。首页及健康端点HTTP200；浏览器确认经营概览、企业研究、模型表现正常，2025默认457家企业，GoSun真实企业趋势可见。运行容器未包含.env、.git、.cache、code/tests。详细结果见artifacts/docker_verification.json。
+
+uv run --frozen --no-sync --cache-dir .cache/uv python code/venturelens_cli.py verify返回passed=true；公司财年唯一性、无无限值、预测时点与标签可用时间等9项检查全部通过。
+
+README已给出一键启动、停止、更换端口、uv开发和离线复现命令。页面http://localhost:8501保持运行。未变更数据和模型结果，PPT/视频仍留到最后；公开仓库仍由用户负责。下一步为用户体验容器页面。

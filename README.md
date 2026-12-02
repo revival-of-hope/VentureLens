@@ -4,23 +4,58 @@
 
 **不预测倒闭、估值或融资成功，不输出投资评级。** 众筹申报企业不代表所有初创公司；申报终止与没有后续披露不等于失败。
 
-## 环境与启动
+## 启动页面
 
-在仓库根目录执行。Python 3.11+；本次验证的Python版本、依赖与检查结果见 `artifacts/verification.json`、`requirements.txt`、`docs/progress.md`。
+启动 Docker Desktop，使用 Linux 容器。在仓库根目录执行：
 
 ```powershell
-python -m venv .venv
-# 如果ensurepip不可用，可由已有pip管理项目虚拟环境：
-python -m pip --python .venv install -r requirements.txt
-.venv/Scripts/Activate.ps1
-python code/venturelens_cli.py all --offline --from-source
-python -m pytest code/tests -q
-python code/venturelens_cli.py verify
-python code/venturelens_cli.py report
-streamlit run code/app.py
+docker compose up --build -d --wait
 ```
 
-以上是一套CLI入口。Windows不激活环境时，把命令中的 `python` 替换为 `.venv/Scripts/python`，把UI命令替换为 `.venv/Scripts/python -m streamlit run code/app.py`。
+打开 [http://localhost:8501](http://localhost:8501)。镜像自带冻结的真实数据和模型，启动后直接显示页面。首次构建需要下载基础镜像与 Python 依赖；后续启动使用本地镜像。
+
+```powershell
+docker compose ps            # 查看服务与健康状态
+docker compose logs -f web   # 查看运行日志
+docker compose stop         # 停止页面
+docker compose up -d --wait  # 再次启动
+```
+
+如果8501端口已占用，可以指定其他端口：
+
+```powershell
+$env:VENTURELENS_PORT = '8502'
+docker compose up -d --wait
+# 打开 http://localhost:8502
+```
+
+容器以普通用户运行，根文件系统只读，临时文件写入 `/tmp`。宿主机端口绑定本机回环地址。`.env`、下载缓存、Git目录和宿主虚拟环境均排除在构建上下文之外。
+
+## 用 uv 开发与复现
+
+依赖统一维护在 `pyproject.toml` 与 `uv.lock`；Python版本固定为3.13.7。默认安装应用与测试依赖，PDF生成和原件抽查通过 `pdf` extra 安装。
+
+```powershell
+uv sync --locked
+uv run --frozen streamlit run code/app.py
+```
+
+分析和验证也从仓库根目录运行：
+
+```powershell
+uv run --frozen python code/venturelens_cli.py all --offline --from-source
+uv run --frozen pytest code/tests -q
+uv run --frozen python code/venturelens_cli.py verify
+uv run --frozen --extra pdf python code/venturelens_cli.py report
+```
+
+添加依赖使用 `uv add 包名`，测试依赖使用 `uv add --group dev 包名`。提交依赖调整时同时提交 `pyproject.toml` 和 `uv.lock`。锁文件检查：`uv lock --check`。
+
+Docker构建按同一锁文件安装应用依赖；测试阶段可单独运行：
+
+```powershell
+docker build --target test -t venturelens:test .
+```
 
 ## 数据获取及离线复现
 
@@ -30,11 +65,11 @@ streamlit run code/app.py
 
 ```powershell
 $env:SEC_USER_AGENT = 'VentureLens 你自己的联系邮箱'
-python code/venturelens_cli.py download --start 2019Q1 --end 2026Q3
-python code/venturelens_cli.py prepare
-python code/venturelens_cli.py analyze
-python code/venturelens_cli.py train
-python code/venturelens_cli.py verify
+uv run --frozen python code/venturelens_cli.py download --start 2019Q1 --end 2026Q3
+uv run --frozen python code/venturelens_cli.py prepare
+uv run --frozen python code/venturelens_cli.py analyze
+uv run --frozen python code/venturelens_cli.py train
+uv run --frozen python code/venturelens_cli.py verify
 ```
 
 程序解析官方页面中的真实ZIP链接，串行访问，间隔至少0.6秒，429/503及临时连接失败退避，403停止。ZIP保存在 `.cache/sec/`，只读不覆盖，记录来源、季度、字节、SHA256和获取时间。缓存优先；失败不生成模拟结果。
@@ -42,13 +77,13 @@ python code/venturelens_cli.py verify
 手工下载：从官方页面保存季度ZIP到 `.cache/sec/`，文件名保留 `2022q1_cf.zip` 一类季度标记，同季度只放一个原件，然后运行：
 
 ```powershell
-python code/venturelens_cli.py all --offline --start 2019Q1 --end 2026Q3
+uv run --frozen python code/venturelens_cli.py all --offline --start 2019Q1 --end 2026Q3
 ```
 
 提交数据已经包含 `data/source/` 精简真实原始字段，无需联网或原始ZIP即可重建：
 
 ```powershell
-python code/venturelens_cli.py all --offline --from-source
+uv run --frozen python code/venturelens_cli.py all --offline --from-source
 ```
 
 `data/` 全部实际文件合计严格小于10,000,000 bytes；校验包含CSV、字典、manifest，ZIP体积不作为数据规模。完整ZIP、SEC附件、个人签名和详细地址不随作业分发。若将来扩展范围超限，CLI失败并要求缩小事先定义的季度范围后重新审计。

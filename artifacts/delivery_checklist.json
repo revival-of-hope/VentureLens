@@ -18,5 +18,7 @@
     "企业研究",
     "模型表现"
   ],
-  "ui_verification": "interface_verification.json"
+  "ui_verification": "interface_verification.json",
+  "runtime": "Docker Compose + uv",
+  "docker_verification": "docker_verification.json"
 }

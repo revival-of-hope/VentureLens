@@ -1,0 +1,20 @@
+name: venturelens
+
+services:
+  web:
+    image: venturelens:0.1.0
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${VENTURELENS_PORT:-8501}:8501"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=128m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
