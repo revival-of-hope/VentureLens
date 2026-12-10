@@ -21,14 +21,6 @@ docker compose stop         # 停止页面
 docker compose up -d --wait  # 再次启动
 ```
 
-如果8501端口已占用，可以指定其他端口：
-
-```powershell
-$env:VENTURELENS_PORT = '8502'
-docker compose up -d --wait
-# 打开 http://localhost:8502
-```
-
 容器以普通用户运行，根文件系统只读，临时文件写入 `/tmp`。宿主机端口绑定本机回环地址。`.env`、下载缓存、Git目录和宿主虚拟环境均排除在构建上下文之外。
 
 ## 用 uv 开发与复现
