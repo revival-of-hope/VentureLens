@@ -58,3 +58,27 @@ def match_baselines(frame,current):
 def chart_sample(frame,fields):
     n=int(frame[fields].notna().all(axis=1).sum()) if len(frame) else 0
     return n,1-n/len(frame) if len(frame) else 0
+
+
+def company_summary(row):
+    parts=[]
+    growth=row.get('revenue_growth',np.nan)
+    if pd.notna(growth):
+        parts.append(f'收入比上年{"增加" if growth>0 else "减少"}{abs(growth):.1%}' if growth!=0 else '收入与上年持平')
+    elif row.get('revenue_prior')==0 and pd.notna(row.get('revenue_usd')):
+        parts.append('上年营收为零，今年有了收入' if row.revenue_usd>0 else '这一年营收为零')
+    profit=row.get('net_income_recent',np.nan)
+    if pd.notna(profit):
+        if profit>0:parts.append(f'实现净利润 {money(profit)}')
+        elif profit<0:parts.append(f'净亏损 {money(abs(profit))}')
+        else:parts.append('净利润为零')
+    return '；'.join(parts)+'。' if parts else '这份年报的收入和利润资料暂缺。'
+
+
+def classification_counts(actual, probability, threshold):
+    y=np.asarray(actual,dtype=float);p=np.asarray(probability,dtype=float)
+    valid=np.isfinite(y)&np.isfinite(p)
+    y=y[valid]>0;p=p[valid]>=threshold
+    return {'n':int(valid.sum()),'actual_profitable':int(y.sum()),
+            'identified':int((y&p).sum()),'missed':int((y&~p).sum()),
+            'false_positive':int((~y&p).sum())}

@@ -1,18 +1,18 @@
 {
-  "verified_at": "2026-12-02T18:11:56.667861+08:00",
+  "verified_at": "2026-12-10T14:41:07.714376+08:00",
   "url": "http://localhost:8501",
   "startup_command": "docker compose up --build -d --wait",
   "startup_exit_code": 0,
   "image": {
     "name": "venturelens:0.1.0",
-    "id": "sha256:6d5c99cb8c7af9cdd69f5ef3b3484f64954ac996a106d131843f4241575517cc",
-    "bytes": 299465778
+    "id": "sha256:a9399c4551b41eb5ec0c2c1453ce32395a3cb58e676bd27e17e8f3a954803958",
+    "bytes": 299474873
   },
   "container": {
     "name": "venturelens-web-1",
+    "health": "healthy",
     "user": "10001:10001",
     "read_only": true,
-    "health": "healthy",
     "port_bindings": {
       "8501/tcp": [
         {
@@ -22,57 +22,53 @@
       ]
     }
   },
-  "uv": "uv 0.9.28",
-  "uv_lock_sha256": "d22b7a36a4c60b567f8612df46eb9b53f41d21356b025f20c77885eede0effa9",
   "http_status": {
     "/": 200,
     "/_stcore/health": 200
   },
-  "runtime_data": {
-    "python": "3.13.7",
-    "company_year_rows": 4971,
-    "companies": 2809,
-    "data_bytes": 6472914,
-    "processed_sha256": {
-      "company_year.csv": "009c88bc8c754b6a793e6ae221d02f9b7362e831adadea358b9ad194e78e3011",
+  "runtime": {
+    "processed": {
       "model_samples.csv": "ee2b1aecf635938bbf98501a1d634ce96c5b325d1b77730bfb52378124743562",
+      "company_year.csv": "009c88bc8c754b6a793e6ae221d02f9b7362e831adadea358b9ad194e78e3011",
       "model_sensitivity_samples.csv": "be18d2fbb5663a637216385fdee5af0384a09d100cc9c5cf09a0272050d47032"
     },
-    "excluded_paths_absent": true,
-    "license_present": true
+    "features": {
+      "regression": {
+        "status": "trained",
+        "features": [
+          "log_revenue",
+          "log_assets",
+          "profitable_t"
+        ],
+        "diagnostics_file": "regression_diagnostics.json"
+      },
+      "classification": {
+        "status": "trained",
+        "features": [
+          "log_revenue",
+          "log_assets",
+          "profitable_t"
+        ],
+        "diagnostics_file": "classification_diagnostics.json"
+      }
+    },
+    "private_paths_absent": true,
+    "data_bytes": 6472917
   },
   "host_container_processed_hashes_identical": true,
   "tests": {
     "windows_uv": {
-      "passed": 44,
-      "failures": 0,
-      "errors": 0,
-      "seconds": 82.24,
-      "junit": "artifacts/test_results.xml"
+      "passed": 51,
+      "seconds": 23.07
     },
     "linux_build_stage": {
-      "command": "docker build --target test -t venturelens:test --progress plain .",
-      "passed": 44,
-      "seconds": 11.66,
-      "exit_code": 0
+      "passed": 51,
+      "seconds": 4.67
+    },
+    "final_chart_check": {
+      "passed": 11,
+      "seconds": 1.25
     }
   },
-  "browser_check": {
-    "pages": [
-      "经营概览",
-      "企业研究",
-      "模型表现"
-    ],
-    "default_year": 2025,
-    "default_companies": 457,
-    "company_example": "GoSun Inc. · 0001706024",
-    "result": "页面与图表正常呈现"
-  },
-  "review": {
-    "critical": 0,
-    "important": 0,
-    "minor_fixed": [
-      "镜像附带项目LICENSE"
-    ]
-  }
+  "browser_verification": "interface_verification.json"
 }

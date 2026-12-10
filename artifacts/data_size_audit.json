@@ -1,11 +1,11 @@
 {
-  "bytes": 6472914,
+  "bytes": 6472917,
   "limit": 10000000,
   "passed": true,
   "files": [
     {
       "path": "data_dictionary.csv",
-      "bytes": 7411
+      "bytes": 7414
     },
     {
       "path": "manifest.json",

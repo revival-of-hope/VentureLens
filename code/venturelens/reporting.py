@@ -6,8 +6,9 @@ from .storage import read_json, read_csv, data_size, write_json
 def table(d):
     if d.empty:return '暂无可用记录。'
     # Avoid an extra optional tabulate dependency.
-    cells=d.astype(str)
-    return '| '+' | '.join(cells.columns)+' |\n| '+' | '.join(['---']*len(cells.columns))+' |\n'+'\n'.join('| '+' | '.join(row)+' |' for row in cells.to_numpy())
+    cells=d.to_numpy()
+    return '| '+' | '.join(str(c) for c in d.columns)+' |\n| '+' | '.join(['---']*len(d.columns))+' |\n'+'\n'.join(
+        '| '+' | '.join(str(value) if pd.notna(value) else '暂缺' for value in row)+' |' for row in cells)
 
 def reports(panel=None):
     manifest=read_json(DATA/'manifest.json',{})
@@ -73,7 +74,20 @@ def reports(panel=None):
                   f'模型美元MAE={val("regression","model","usd_mae"):,.0f} USD，基准={val("regression","baseline","usd_mae"):,.0f} USD。'
                   f'分类ROC-AUC={val("classification","model","roc_auc"):.3f}，AP={val("classification","model","pr_ap"):.3f}，'
                   f'Brier={val("classification","model","brier"):.4f}，常数基准={val("classification","baseline","brier"):.4f}。'
-                  'log尺度拟合改善不等于美元误差改善；当前结果不支持将模型作为更可靠的经营决策依据。')
+                  f'美元MAE较持平基准{"降低" if val("regression","model","usd_mae")<val("regression","baseline","usd_mae") else "增加"}；'
+                  f'分类概率误差较常数基准{"降低" if val("classification","model","brier")<val("classification","baseline","brier") else "增加"}。各指标对应不同评价尺度。')
+    coefficients=read_csv(ARTIFACTS/'model_coefficients.csv') if (ARTIFACTS/'model_coefficients.csv').exists() else pd.DataFrame()
+    comparison_path=ARTIFACTS/'model_simplification_comparison.csv'
+    comparison=read_csv(comparison_path) if comparison_path.exists() and comparison_path.stat().st_size>5 else pd.DataFrame()
+    comparison=comparison[comparison.metric.isin(['usd_mae','log_r2','roc_auc','brier','f1'])] if len(comparison) else comparison
+    diagnostics=[]
+    for task in ['regression','classification']:
+        d=read_json(ARTIFACTS/f'{task}_diagnostics.json',{})
+        diagnostics.append({'task':task,'covariance':d.get('covariance'),
+            'training_n':d.get('split_ranges',{}).get('train',{}).get('n'),
+            'validation_n':d.get('split_ranges',{}).get('validation',{}).get('n'),
+            'test_n':d.get('split_ranges',{}).get('test',{}).get('n'),
+            'threshold_or_bp_pvalue':d.get('threshold',d.get('bp_pvalue'))})
     report=f'''# VentureLens：美国众筹年轻企业经营潜力分析
 
 ## 问题背景与研究目标
@@ -104,15 +118,31 @@ def reports(panel=None):
 
 回归使用OLS解释log1p营收，以当前营收持平为基准。直接expm1预测代表条件几何尺度，不声称美元条件均值。分类使用L2 Logistic回归；C按验证Brier选择，阈值按验证F1固定；另拟合GLM做条件解释，分离/不收敛时撤去经典推断。预处理只拟合训练集；按季度分时段，purge未及时公开标签。重复公司用CIK聚类稳健SE，单公司截面HC3。误差不缩尾，零值使MAPE不适用。
 
+2026-12-10按用户确认的精简方案，两类模型统一固定三个输入：log1p本期营收、log1p本期总资产、本期净利润是否大于0。企业年龄仅用于样本筛选与敏感性。特征由可读性需求事先确定，没有按最终测试性能选择。固定划分起点为验证2023-01-01、最终测试2024-07-01；时间边界沿用精简前版本。
+
 {table(tests.round(5))}
 
 {findings}
+
+### 参数解释与诊断
+
+{table(coefficients.round(5))}
+
+{table(pd.DataFrame(diagnostics))}
+
+完整时间范围、VIF、异方差检验、收敛与阈值规则见 regression_diagnostics.json 和 classification_diagnostics.json；残差见 regression_predictions.csv，Q-Q见qq_data.csv，ROC/PR/校准数据见classification_curves.csv。连续输入的系数按训练标准差解释；本期盈利状态也按训练均值和标准差编码，OR按该尺度解释。推断用GLM系数，部署用正则化逻辑回归系数，二者在产物中分开保存。
+
+### 精简前后的相同记录对照
+
+冻结49b16d6版本的两个模型参数于previous_model_parameters.json；使用旧、新模型共同具备完整特征的最终测试记录比较，两者采用各自训练时确定的预处理及分类阈值。共同记录数与当前完整测试样本数可能不同。该对照用于记录界面及模型精简的影响，不据此重新选择特征或参数。
+
+{table(comparison.round(5))}
 
 主模型结果不会因测试集表现改变。winsor、插补、年龄0–5年、低基数排除和新公司留出结果见 `sensitivity_results.json` 与 metrics。无法达到预算的敏感性明确记录。CIK bootstrap区间见 `metric_bootstrap_ci.csv`；区间跨零时不宣称改进稳定。固定连续披露趋势仅取2021–2024每年均符合定义的共同CIK，不把构成变化当增长。
 
 ## 模型解释与实际应用
 
-OLS连续变量按训练标准差解释；log目标系数的exp(beta)-1是条件几何尺度的相对变化，非美元利润。Logistic OR为优势比，非概率倍数。所有关联不证明因果，多参数p值属于探索性。企业研究页提供同财年、同年龄/上期规模可比组，排除目标公司；N<30不输出精确百分位。评估页只对真实合格企业计算，缺失核心营收或年龄、关键缺失过半时停止；训练范围外有警告。不提供未经验证个体预测区间。
+OLS连续变量按训练标准差解释；log目标系数的exp(beta)-1是条件几何尺度的相对变化，非美元利润。Logistic OR为优势比，非概率倍数。所有关联不证明因果，多参数p值属于探索性。网站按“看企业”和“看模型效果”两个入口组织；企业页展示营收、净利润、营收同比和总资产，以及一张收入/利润趋势图；点击按钮后查看估计。模型页用美元平均误差和盈利识别/漏判/误判家次解释测试结果。财务安全、效率、可比分析与诊断保留在分析产物和本说明中。只对真实合格企业计算估计，缺失营收、资产、利润或无法核实年龄时显示资料状态；迟报和超出训练范围另作提示。不提供未经验证个体预测区间。
 
 ## 创新、限制与反思
 
@@ -127,4 +157,5 @@ OLS连续变量按训练标准差解释；log目标系数的exp(beta)-1是条件
 代码、数据和分析产物以实际文件为准；本报告Markdown可重建，运行 `python code/venturelens_cli.py report` 生成课程正式报告 `docs/report.pdf`。PPT、视频、远程仓库发布不作为本轮完成项。不得将测试合成数据作为分析结果。
 '''
     (DOCS/'report.md').write_text(report,encoding='utf-8')
+    (ARTIFACTS/'model_details.md').write_text(report,encoding='utf-8')
     write_json(ARTIFACTS/'data_size_audit.json',data_size())

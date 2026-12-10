@@ -11,7 +11,7 @@ from sklearn.metrics import (r2_score, mean_absolute_error, mean_squared_error, 
     recall_score, f1_score, confusion_matrix, roc_curve, precision_recall_curve)
 from sklearn.calibration import calibration_curve
 from .config import ARTIFACTS, SEED
-from .storage import write_json, write_csv
+from .storage import write_json, write_csv, read_json
 from .panel import task_gate
 
 def regression_metrics(y, log_pred):
@@ -164,7 +164,7 @@ def fit_task(samples,task,features,variant='complete_case',impute=False,winsor=F
             for name,pr in [('current_state_rule',te.loc[known,'profitable_t'].to_numpy()),('model_same_state_subset',pt[known])]:
                 for key,value in classification_metrics(te.loc[known,target],pr,float(threshold)).items():
                     metrics.append({'task':task,'variant':variant,'split':'test','estimator':name,'metric':key,'value':value,'n':int(known.sum()),'companies':te.loc[known,'cik'].nunique()})
-    predictions=te[['sample_id','cik','accession','label_accession','period_end','filing_date','label_date',target,'baseline_revenue']].copy()
+    predictions=te[['sample_id','cik','accession','label_accession','period_end','label_period','filing_date','label_date',target,'baseline_revenue','profitable_t']].copy()
     predictions['model_prediction']=pt; predictions['baseline_prediction']=baseline(te)
     predictions['task']=task
     if task=='regression': predictions['predicted_usd']=np.maximum(0,np.expm1(pt)); predictions['residual_log']=np.log1p(te[target])-pt
@@ -229,7 +229,37 @@ def train(samples,feasibility,extra_sensitivities=None):
     write_csv(ARTIFACTS/'metric_bootstrap_ci.csv',pd.DataFrame(cis))
     write_json(ARTIFACTS/'sensitivity_results.json',sensitivities)
     write_json(ARTIFACTS/'model_card.json',card)
+    if card['status']=='trained': compare_previous_model(samples)
     return card
+
+def compare_previous_model(samples):
+    """Compare frozen old and new parameters on identical held-out IDs."""
+    archive=read_json(ARTIFACTS/'previous_model_parameters.json',{})
+    rows=[]
+    for task,old in archive.get('tasks',{}).items():
+        current=read_json(ARTIFACTS/f'{task}_parameters.json')
+        if old.get('mode')!=current.get('mode'): continue
+        target='revenue_target' if task=='regression' else 'profitable_target'
+        fields=list(dict.fromkeys(old['features']+current['features']+[target]))
+        test=samples[samples.split.eq('test')].dropna(subset=fields)
+        ids=archive.get('test_sample_ids',{}).get(task,[])
+        if ids:test=test[test.sample_id.isin(ids)]
+        if task=='regression':test=test[test[target]>=0]
+        if test.empty:continue
+        for name,state in [('previous',old),('simplified',current)]:
+            if task=='regression':
+                x=transform(test,state)
+                linear=state['coefficients'][0]+np.asarray(x)@np.asarray(state['coefficients'][1:])
+                scores=regression_metrics(test[target],linear)
+            else:
+                scores=classification_metrics(test[target],predict_saved(test,state),state['threshold'])
+            for metric,value in scores.items():
+                rows.append({'task':task,'estimator':name,'metric':metric,'value':value,
+                    'n':len(test),'companies':test.cik.nunique(),'features':','.join(state['features']),
+                    'threshold':state.get('threshold',np.nan),'source_commit':archive.get('source_commit','')})
+    columns=['task','estimator','metric','value','n','companies','features','threshold','source_commit']
+    write_csv(ARTIFACTS/'model_simplification_comparison.csv',pd.DataFrame(rows,columns=columns))
+
 
 def predict_saved(frame,state):
     x=transform(frame,state)

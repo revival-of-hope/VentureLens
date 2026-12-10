@@ -77,14 +77,26 @@ def company_history(history,kind):
     fields=['revenue_usd','net_income_recent'] if kind=='收入与利润' else ['cash_recent','total_debt']
     labels={**METRIC_LABELS,'total_debt':'披露债务'}
     h=history.copy();h['total_debt']=h.short_debt_recent+h.long_debt_recent;fig=go.Figure()
+    h=h.sort_values('period_end')
+    maximum=h[fields].abs().max().max()
+    unit=1e8 if maximum>=1e8 else (1e4 if maximum>=1e4 else 1)
+    unit_label='亿美元' if unit==1e8 else ('万美元' if unit==1e4 else '美元')
     for field,color in zip(fields,[BLUE,TEAL if kind=='收入与利润' else RED]):
-        xx=[];yy=[];last=None
+        xx=[];yy=[];raw=[];last=None
         for date,value in zip(pd.to_datetime(h.period_end),h[field]):
-            if last is not None and (date-last).days>400:xx.append(date-pd.Timedelta(days=1));yy.append(None)
-            xx.append(date);yy.append(value);last=date
-        fig.add_scatter(x=xx,y=yy,mode='lines+markers',name=labels[field],connectgaps=False,
-                        line=dict(color=color,width=2.5),marker=dict(size=7),hovertemplate='%{x|%Y-%m-%d}<br>$%{y:,.0f}<extra>'+labels[field]+'</extra>')
-    fig.add_hline(y=0,line_color=GRAY,line_width=1);fig.update_xaxes(title='财年期末',tickformat='%Y',dtick='M12');fig.update_yaxes(title='USD',tickformat='~s')
+            if last is not None and (date-last).days>400:
+                xx.append(date-pd.Timedelta(days=1));yy.append(None);raw.append(None)
+            xx.append(date);yy.append(value/unit);raw.append(value);last=date
+        fig.add_scatter(x=xx,y=yy,customdata=raw,mode='lines+markers',name=labels[field],connectgaps=False,
+                        line=dict(color=color,width=2.5),marker=dict(size=7),hovertemplate='%{x|%Y-%m-%d}<br>$%{customdata:,.0f}<extra>'+labels[field]+'</extra>')
+    dates=pd.to_datetime(h.period_end)
+    step=max(1,int(np.ceil(len(dates)/8)))
+    positions=sorted(set(list(range(0,len(dates),step))+([len(dates)-1] if len(dates) else [])))
+    ticks=dates.iloc[positions]
+    text=ticks.dt.strftime('%Y-%m' if dates.dt.year.duplicated().any() else '%Y').tolist()
+    fig.add_hline(y=0,line_color=GRAY,line_width=1)
+    fig.update_xaxes(title='财年',tickmode='array',tickvals=ticks,ticktext=text)
+    fig.update_yaxes(title=unit_label,tickformat=',.2~f')
     return finish(fig,340)
 
 def peer_positions(peers):
@@ -165,3 +177,28 @@ def sample_flow(flow):
     fig=go.Figure(go.Bar(y=d.stage.map(labels),x=d.rows,orientation='h',marker_color=BLUE,text=d.rows.map(lambda n:f'{n:,}'),textposition='outside',cliponaxis=False,hovertemplate='%{y}：%{x:,}<extra></extra>'))
     fig.update_yaxes(autorange='reversed',showgrid=False);fig.update_xaxes(title='记录数')
     return finish(fig,280)
+
+
+def simple_error_bars(model_error, baseline_error, retrospective=False):
+    values=[baseline_error,model_error]
+    fig=go.Figure(go.Bar(y=['沿用上期营收' if retrospective else '沿用本期营收','多元线性回归'],x=values,orientation='h',
+        marker_color=[GRAY,BLUE],text=[money(x) for x in values],textposition='outside',cliponaxis=False,
+        hovertemplate='%{y}<br>平均相差 $%{x:,.0f}<extra></extra>'))
+    fig.update_xaxes(visible=False,range=[0,max(1,max(values))*1.35])
+    fig.update_yaxes(autorange='reversed',showgrid=False)
+    return finish(fig,240)
+
+
+def simple_classification_bars(model_counts, baseline_counts, retrospective=False):
+    labels=['找到实际盈利','漏掉实际盈利','误判为盈利']
+    fig=go.Figure()
+    for name,counts,color in [('沿用上期状态' if retrospective else '沿用本期状态',baseline_counts,GRAY),('逻辑回归',model_counts,BLUE)]:
+        values=[counts['identified'],counts['missed'],counts['false_positive']]
+        fig.add_bar(y=labels,x=values,name=name,orientation='h',marker_color=color,
+                    text=[f'{x} 家次' for x in values],textposition='outside',cliponaxis=False,
+                    hovertemplate='%{y}：%{x} 家次<extra>'+name+'</extra>')
+    maximum=max(*(c[k] for c in [model_counts,baseline_counts] for k in ['identified','missed','false_positive']),1)
+    fig.update_layout(barmode='group',bargap=.35)
+    fig.update_xaxes(visible=False,range=[0,maximum*1.35])
+    fig.update_yaxes(autorange='reversed',showgrid=False)
+    return finish(fig,300)

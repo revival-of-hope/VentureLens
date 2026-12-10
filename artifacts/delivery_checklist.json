@@ -1,11 +1,11 @@
 {
-  "tests": 44,
+  "tests": 51,
   "failures": 0,
   "errors": 0,
-  "data_bytes": 6472914,
+  "data_bytes": 6472917,
   "processed_hashes_identical": true,
-  "pdf_pages": 5,
-  "pdf_visual_check": "逐页及全页缩略图检查：无裁切、重叠或孤立标题",
+  "pdf_pages": 7,
+  "pdf_visual_check": "7页逐页渲染检查，无裁切、重叠或孤立标题",
   "local_server": "http://127.0.0.1:8501",
   "remaining": [
     "币种及附件财务报表完整核验",
@@ -14,11 +14,15 @@
     "公开远程仓库由用户完成"
   ],
   "ui_pages": [
-    "经营概览",
-    "企业研究",
-    "模型表现"
+    "看企业",
+    "看模型效果"
   ],
   "ui_verification": "interface_verification.json",
   "runtime": "Docker Compose + uv",
-  "docker_verification": "docker_verification.json"
+  "docker_verification": "docker_verification.json",
+  "model_inputs": [
+    "log_revenue",
+    "log_assets",
+    "profitable_t"
+  ]
 }

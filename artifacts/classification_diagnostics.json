@@ -5,27 +5,27 @@
   "validation_tuning": [
     {
       "C": 0.1,
-      "validation_brier": 0.08800611979710224,
+      "validation_brier": 0.0842384876368809,
       "warnings": [
         "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
       ]
     },
     {
       "C": 1.0,
-      "validation_brier": 0.08778183164678278,
+      "validation_brier": 0.0847439078572042,
       "warnings": [
         "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
       ]
     },
     {
       "C": 10.0,
-      "validation_brier": 0.08807660359542929,
+      "validation_brier": 0.08482235015226204,
       "warnings": [
         "'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None."
       ]
     }
   ],
-  "threshold": 0.25,
+  "threshold": 0.2,
   "threshold_rule": "验证集F1，网格0.1–0.9；测试集不调参",
   "inference_note": "正则预测系数不提供普通MLE p值；另拟合GLM用于解释",
   "glm_converged": true,
@@ -33,29 +33,29 @@
   "glm_warnings": [],
   "confusion_matrix": [
     [
-      153,
-      38
+      183,
+      12
     ],
     [
-      22,
-      7
+      19,
+      12
     ]
   ],
   "confusion_matrix_05": [
     [
-      190,
-      1
+      195,
+      0
     ],
     [
-      29,
+      31,
       0
     ]
   ],
   "test_05": {
-    "roc_auc": 0.5430583137750497,
-    "pr_ap": 0.1773177254272415,
-    "brier": 0.1209315276392564,
-    "accuracy": 0.8636363636363636,
+    "roc_auc": 0.6595533498759304,
+    "pr_ap": 0.35140837312955064,
+    "brier": 0.10560436748153185,
+    "accuracy": 0.8628318584070797,
     "precision": 0.0,
     "recall": 0.0,
     "f1": 0.0
@@ -63,22 +63,22 @@
   "train_test_overlapping_companies": 27,
   "split_ranges": {
     "train": {
-      "n": 419,
-      "companies": 303,
+      "n": 435,
+      "companies": 314,
       "baseline_min": "2019-03-25",
       "baseline_max": "2021-12-30",
       "label_max": "2022-12-28"
     },
     "validation": {
-      "n": 209,
-      "companies": 209,
+      "n": 211,
+      "companies": 211,
       "baseline_min": "2023-01-30",
       "baseline_max": "2023-12-22",
       "label_max": "2024-06-27"
     },
     "test": {
-      "n": 220,
-      "companies": 214,
+      "n": 226,
+      "companies": 219,
       "baseline_min": "2024-07-19",
       "baseline_max": "2025-12-05",
       "label_max": "2026-09-28"

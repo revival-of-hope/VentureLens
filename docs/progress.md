@@ -143,3 +143,51 @@
 uv run --frozen --no-sync --cache-dir .cache/uv python code/venturelens_cli.py verify返回passed=true；公司财年唯一性、无无限值、预测时点与标签可用时间等9项检查全部通过。
 
 README已给出一键启动、停止、更换端口、uv开发和离线复现命令。页面http://localhost:8501保持运行。未变更数据和模型结果，PPT/视频仍留到最后；公开仓库仍由用户负责。下一步为用户体验容器页面。
+
+## 失败记录 · 2026-12-10T14:20:16.152512+08:00
+
+{"command": "all", "type": "TypeError", "error": "sequence item 6: expected str instance, float found"}
+
+## B 清洗与指标 · 2026-12-10T14:21:59.845686+08:00
+
+公司财年 4971，独立CIK 2809，初创财年 4350；前瞻配对 1375；最终模式 forward，闸门 True。
+
+命令：prepare；数据字节 6472914。
+
+## C 探索分析 · 2026-12-10T14:22:04.605084+08:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## C 统计模型 · 2026-12-10T14:22:20.713637+08:00
+
+命令：train；状态 trained。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "profitable_t"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "trained", "features": ["log_revenue", "log_assets", "profitable_t"], "diagnostics_file": "classification_diagnostics.json"}}。
+
+## B 清洗与指标 · 2026-12-10T14:27:47.468263+08:00
+
+公司财年 4971，独立CIK 2809，初创财年 4350；前瞻配对 1375；最终模式 forward，闸门 True。
+
+命令：prepare；数据字节 6472914。
+
+## C 探索分析 · 2026-12-10T14:27:53.670651+08:00
+
+真实公司财年 4971；生成年度分位数、相关性与成对N、可比组及披露选择差异。命令：analyze。
+
+## C 统计模型 · 2026-12-10T14:28:13.833284+08:00
+
+命令：train；状态 trained。模式 forward；真实样本 1375。失败/限制：{"regression": {"status": "trained", "features": ["log_revenue", "log_assets", "profitable_t"], "diagnostics_file": "regression_diagnostics.json"}, "classification": {"status": "trained", "features": ["log_revenue", "log_assets", "profitable_t"], "diagnostics_file": "classification_diagnostics.json"}}。
+
+## 模型与页面再次精简 · 2026-12-10T14:41:08.256574+08:00
+
+按用户2026-12-10确认方案，将主导航改为看企业、看模型效果。默认一家企业，四项指标为年营收、净利润、营收同比和总资产；保留一张收入/利润趋势图，估计由按钮触发。切换企业或财年后清除旧估计；缺观察记录、缺冻结阈值和缺参数显示资料状态。多元线性回归和逻辑回归统一使用log1p本期营收、log1p本期总资产、本期是否盈利。年龄仅作初创样本筛选。
+
+命令：uv run --frozen --no-sync --cache-dir .cache/uv python code/venturelens_cli.py all --offline --from-source，实际返回trained/verification=true。主前瞻配对1,375条/764家公司。验证/最终测试起点固定为2023-01-01/2024-07-01，沿用原边界；新回归训练/验证/测试434/211/226，分类435/211/226。完整测试226条/219家公司；原始及processed CSV均与49b16d6一致，仅data_dictionary的实际模型使用标记更新。data目录6,472,917 bytes。
+
+保存49b16d6旧参数和原测试ID，220条/214家共同测试记录上，OLS美元MAE由1,497,125降至1,423,655；分类AUC由0.5431变为0.6649，Brier由0.1209变为0.1027。新完整测试OLS MAE1,386,326，高于持平基准1,105,878；分类识别12、漏判19、误判12家次，与沿用本期状态的混淆计数相同。所有结果见model_metrics.csv与model_simplification_comparison.csv，未据测试结果再选变量。
+
+测试命令：uv run --frozen --no-sync --cache-dir .cache/uv pytest code/tests -q --tb=short --junitxml=artifacts/test_results.xml：51 passed，23.07秒，12条现有importlib元数据弃用警告；docker build --target test -t venturelens:test --progress plain .：51 passed，4.67秒。最后图表金额格式微调后，presentation子集11 passed，1.25秒。uv lock --check --offline通过，git diff --check通过。网页防御性句式扫描0处，整张数据表/JSON调用0处。
+
+运行中错误及修复：首次报告输出因pandas缺失值转字符串后仍含NaN，表格拼接失败；统一将缺失显示为暂缺后离线all重跑成功。新增测试初稿用NaN直接相等导致失败，改为有prior净利润的合成fixture并验证前瞻/回顾输入隔离。代码审查发现并修复切回旧财年恢复估计、阈值缺失默认0.5、空旧模型对照CSV、动态边界、观察文件缺失及修订版提示。最终只读审查无未解决Critical/Important。
+
+Docker最终一键构建启动成功且healthy，首页与健康端点HTTP200；容器三个processed CSV与宿主SHA256一致，模型输入均为三项。浏览器检查1280桌面和390手机，手机内容宽390无横向溢出、指标两列，实际GoSun 2025年报点击后显示两项估计。企业历史图改为财年标签、中文金额单位，缺年保留断线与原值悬停。
+
+模型详细说明、README、方法、演示脚本及正式报告同步。PDF使用uv的pdf extra导出，7页逐页渲染检查通过。数据仍冻结2026-12-02；PPT/视频留待最后，公开仓库由用户负责。保留会话开始前用户对README端口示例的删除，不并入本次本地提交。

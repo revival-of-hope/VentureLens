@@ -32,14 +32,13 @@
   {
     "task": "regression",
     "variant": "unseen_cik_future",
-    "status": "insufficient_or_failed",
-    "reason": "测试样本<50"
+    "status": "evaluated"
   },
   {
     "task": "classification",
     "variant": "age_0_5",
     "status": "insufficient_or_failed",
-    "reason": "train少数类<60;validation少数类<20;test少数类<20"
+    "reason": "validation少数类<20;test少数类<20"
   },
   {
     "task": "classification",
@@ -49,8 +48,7 @@
   {
     "task": "classification",
     "variant": "train_median_missing_indicators",
-    "status": "insufficient_or_failed",
-    "reason": "train分类少数类预算不足"
+    "status": "evaluated"
   },
   {
     "task": "classification",
@@ -71,6 +69,6 @@
     "task": "classification",
     "variant": "unseen_cik_future",
     "status": "insufficient_or_failed",
-    "reason": "测试样本<50;train少数类<60;validation少数类<20;test少数类<20"
+    "reason": "validation少数类<20;test少数类<20"
   }
 ]

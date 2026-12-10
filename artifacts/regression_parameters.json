@@ -2,34 +2,26 @@
   "features": [
     "log_revenue",
     "log_assets",
-    "company_age",
-    "zero_revenue",
-    "cash_asset_ratio"
+    "profitable_t"
   ],
   "median": {},
   "bounds": {},
   "mean": {
-    "log_revenue": 9.54858408483084,
-    "log_assets": 12.643287834486825,
-    "company_age": 3.6275302837568786,
-    "zero_revenue": 0.22488038277511962,
-    "cash_asset_ratio": 0.470324480152291
+    "log_revenue": 9.301671250227892,
+    "log_assets": 12.2524567580447,
+    "profitable_t": 0.10138248847926268
   },
   "std": {
-    "log_revenue": 5.528814091175403,
-    "log_assets": 1.975699803319661,
-    "company_age": 2.1262826855139205,
-    "zero_revenue": 0.41750352838992305,
-    "cash_asset_ratio": 0.3881645974402498
+    "log_revenue": 5.653131796614474,
+    "log_assets": 2.9062717729214937,
+    "profitable_t": 0.3018345233882546
   },
   "indicators": [],
   "impute": false,
   "columns": [
     "log_revenue",
     "log_assets",
-    "company_age",
-    "zero_revenue",
-    "cash_asset_ratio"
+    "profitable_t"
   ],
   "ranges": {
     "log_revenue": [
@@ -37,32 +29,22 @@
       16.84812470595009
     ],
     "log_assets": [
-      2.8094026953624978,
+      0.0,
       18.49837300842028
     ],
-    "company_age": [
-      0.010951628027954031,
-      9.867416853186581
-    ],
-    "zero_revenue": [
+    "profitable_t": [
       0.0,
       1.0
-    ],
-    "cash_asset_ratio": [
-      0.0,
-      2.661738551636683
     ]
   },
   "coefficients": [
-    10.339869965007727,
-    4.576230833849527,
-    0.4897772381470645,
-    -0.15463243718194705,
-    0.26506682136293697,
-    0.10011830194937037
+    10.191003081550972,
+    4.362902366452636,
+    0.14616282556450008,
+    0.10662338423184939
   ],
-  "smearing": 232.9857599078867,
+  "smearing": 277.9048741673885,
   "task": "regression",
   "mode": "forward",
-  "training_n": 418
+  "training_n": 434
 }

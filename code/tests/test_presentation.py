@@ -41,3 +41,33 @@ def test_missing_curve_is_a_visible_status():
     from pandas import DataFrame
     fig=visuals.curve_chart(DataFrame(),'ROC')
     assert fig.layout.annotations[0].text=='曲线资料待补充'
+
+
+def test_summary_handles_loss_zero_revenue_and_missing_profit():
+    from venturelens.presentation import company_summary
+    d=interface_panel()
+    assert '净亏损' in company_summary(d.iloc[0])
+    assert '营收为零' in company_summary(d.iloc[1])
+    assert '有了收入' in company_summary(d.iloc[2])
+    assert '净利润' not in company_summary(d.iloc[3])
+
+
+def test_plain_classification_counts_expose_missed_and_false_positives():
+    from venturelens.presentation import classification_counts
+    from fixtures.builders import classification_bootstrap_case
+    d,p,_=classification_bootstrap_case()
+    counts=classification_counts(d.profitable_target,p,.25)
+    assert counts=={'n':3,'actual_profitable':1,'identified':1,'missed':0,'false_positive':0}
+    counts=classification_counts(d.profitable_target,p,.5)
+    assert counts['identified']==0 and counts['missed']==1
+
+
+def test_history_labels_follow_fiscal_year_and_hover_retains_dollars():
+    from fixtures.builders import company_history_rows
+    d=company_history_rows()
+    fig=visuals.company_history(d,'收入与利润')
+    assert list(fig.layout.xaxis.ticktext)==['2022','2023','2024']
+    assert fig.layout.yaxis.title.text=='万美元'
+    assert fig.data[0].y[0]==20 and fig.data[0].customdata[0]==200000
+    gap=visuals.company_history(d.iloc[[0,2]],'收入与利润')
+    assert gap.data[0].y[1] is None and gap.data[0].connectgaps is False

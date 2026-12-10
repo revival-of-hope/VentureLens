@@ -1,6 +1,29 @@
 {
+  "verified_at": "2026-12-10T14:41:07.714376+08:00",
   "banned_copy_matches": [],
   "raw_table_or_json_calls": [],
-  "changed_research_files": [],
-  "pages": 3
+  "pages": [
+    "看企业",
+    "看模型效果"
+  ],
+  "default_metrics": 4,
+  "default_charts": 1,
+  "estimate_requires_click": true,
+  "desktop_viewport": [
+    1280,
+    900
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "mobile_content_width": 390,
+  "mobile_metric_columns": 2,
+  "browser_estimate": {
+    "company": "0001706024",
+    "period": "2025-12-31",
+    "shown": true
+  },
+  "review_critical": 0,
+  "review_important": 0
 }

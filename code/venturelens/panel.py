@@ -1,10 +1,10 @@
 """首次有效披露的 as-of 特征与连续年度标签；不反向填充历史。"""
 import numpy as np
 import pandas as pd
-from .config import ARTIFACTS
+from .config import ARTIFACTS, FORWARD_SPLIT
 from .storage import write_csv
 
-CORE = ['log_revenue','log_assets','company_age','cash_asset_ratio','debt_asset_ratio','zero_revenue']
+CORE = ['log_revenue', 'log_assets', 'profitable_t']
 
 def forecast_eligibility(row, next_period=None):
     period=pd.to_datetime(row['period_end'],errors='coerce')
@@ -62,7 +62,8 @@ def forward_samples(first, latest=None):
 
 def sample_columns():
     return list(dict.fromkeys(['cik','accession','period_end','filing_date','company_age','label_accession','label_period','label_date',
-            'revenue_target','profitable_target','mode','sample_id']+CORE[:-1]+['zero_revenue','profitable_t','baseline_revenue']))
+            'revenue_target','profitable_target','mode','sample_id']+CORE+
+            ['cash_asset_ratio','debt_asset_ratio','zero_revenue','baseline_revenue']))
 
 def retrospective_samples(first):
     # One pre-defined first valid two-year report per CIK, no outcome-dependent selection.
@@ -81,7 +82,7 @@ def retrospective_samples(first):
     for col in f: out[col]=f[col]
     return out
 
-def temporal_split(samples):
+def temporal_split(samples, boundaries=None):
     """Dates fixed from baseline time blocks; purge labels unavailable at subsequent origins."""
     s=samples.copy()
     if s.empty: s['split']=pd.Series(dtype=str); return s,{}
@@ -89,12 +90,13 @@ def temporal_split(samples):
     days=sorted(s.filing_date.dt.to_period('Q').unique())
     if len(days)<3:
         s['split']='purged'; return s,{'error':'基线时间块少于3个季度'}
-    cut1=days[max(1,int(len(days)*.6))].start_time
-    cut2=days[min(len(days)-1,max(2,int(len(days)*.8)))].start_time
+    cut1=pd.Timestamp(boundaries['validation_start']) if boundaries else days[max(1,int(len(days)*.6))].start_time
+    cut2=pd.Timestamp(boundaries['test_start']) if boundaries else days[min(len(days)-1,max(2,int(len(days)*.8)))].start_time
     s['split']=np.select([s.filing_date<cut1,s.filing_date<cut2],['train','validation'],default='test')
     purge=((s.split=='train')&(s.label_date>=cut1))|((s.split=='validation')&(s.label_date>=cut2))
     s.loc[purge,'split']='purged'
-    return s,{'validation_start':cut1.isoformat(),'test_start':cut2.isoformat(),'unit':'整季度时间块','purged':int(purge.sum()),'rule':'60/20/20季度数；标签披露严格早于后续阶段起点'}
+    return s,{'validation_start':cut1.isoformat(),'test_start':cut2.isoformat(),'unit':'整季度时间块','purged':int(purge.sum()),
+              'rule':'沿用冻结时间边界；标签披露严格早于后续阶段起点' if boundaries else '60/20/20季度数；标签披露严格早于后续阶段起点'}
 
 def task_gate(s, task, feature_names):
     target='revenue_target' if task=='regression' else 'profitable_target'
@@ -119,37 +121,19 @@ def task_gate(s, task, feature_names):
             'classes':counts,'parameters':params,'features':feature_names,'feature_missing':s[feature_names].isna().mean().to_dict()},valid
 
 def assess(samples):
-    # Shrink based on training coverage/rank only, before any test evaluation.
-    s,split_meta=temporal_split(samples)
-    selected=[]; removed={}
-    for col in CORE:
-        train=s[s.split=='train']
-        if train.empty or train[col].notna().mean()<.6: removed[col]='训练覆盖<60%'; continue
-        if train[col].nunique()<2: removed[col]='训练集常数'; continue
-        selected.append(col)
-    # Revenue and age are essential. Retrospective age is explicitly approximate.
-    for col in ['log_revenue','company_age']:
-        if col not in selected: selected.append(col)
-    # Rank checks use training complete cases only, deterministic feature priority.
-    kept=[]
-    for col in selected:
-        t=s.loc[s.split=='train',kept+[col]].dropna()
-        if len(t)>0 and np.linalg.matrix_rank(np.column_stack([np.ones(len(t)),t]))<len(kept)+2:
-            removed[col]='训练设计矩阵共线'; continue
-        kept.append(col)
-    if not kept: kept=['log_revenue','company_age']
-    # Parameter budget comes from training targets only, never test effects or correlations.
-    priority=['log_revenue','log_assets','company_age','zero_revenue','cash_asset_ratio','debt_asset_ratio']
-    kept=sorted(kept,key=priority.index)
-    while len(kept)>2:
-        t=s[(s.split=='train') & s[kept].notna().all(axis=1)]
-        minority=t.profitable_target.value_counts().reindex([0.,1.],fill_value=0).min()
-        budget=min(len(t)//15, int(minority)//10)
-        if len(kept)+1<=budget:break
-        removable=next((c for c in reversed(kept) if c not in ['log_revenue','company_age','zero_revenue']),None)
-        if removable is None:break
-        kept.remove(removable);removed[removable]='训练少数类/参数预算（事前特征优先级缩减）'
-    tasks={k:task_gate(s,k,kept)[0] for k in ['regression','classification']}
+    # Inputs agreed before retraining; age defines the sample, not a predictor.
+    boundaries=FORWARD_SPLIT if len(samples) and samples['mode'].iloc[0]=='forward' else None
+    s,split_meta=temporal_split(samples,boundaries)
+    tasks={k:task_gate(s,k,list(CORE))[0] for k in ['regression','classification']}
+    for task,gate in tasks.items():
+        target='revenue_target' if task=='regression' else 'profitable_target'
+        train=s.loc[(s.split=='train') & s[target].notna(),CORE].dropna()
+        if len(train) and np.linalg.matrix_rank(np.column_stack([np.ones(len(train)),train]))<len(CORE)+1:
+            gate['reasons'].append('训练设计矩阵秩不足')
+            gate['passed']=False
+    removed={c:'2026-12-10用户确认精简为营收、资产、盈利状态三个输入'
+             for c in ['company_age','zero_revenue','cash_asset_ratio','debt_asset_ratio']}
     return s,{'mode':samples['mode'].iloc[0] if len(samples) else 'none','pairs':len(samples),
               'companies':int(samples.cik.nunique()),'split':split_meta,'tasks':tasks,'removed_features':removed,
+              'feature_policy':'固定三个共同输入：本期营收、本期总资产、本期是否盈利；年龄仅用于样本定义',
               'passed':all(t['passed'] for t in tasks.values())}

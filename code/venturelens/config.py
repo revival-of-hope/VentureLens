@@ -7,6 +7,7 @@ CACHE = ROOT / '.cache' / 'sec'
 DOCS = ROOT / 'docs'
 SEED = 42
 FREEZE_DATE = '2026-12-02'
+FORWARD_SPLIT = {'validation_start':'2023-01-01', 'test_start':'2024-07-01'}
 INDEX_URL = 'https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets'
 DICTIONARY_URL = 'https://www.sec.gov/dera/data/crowdfund.pdf'
 FIELDS = {

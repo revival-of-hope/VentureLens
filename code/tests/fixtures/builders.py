@@ -19,6 +19,7 @@ def reports():
     d['period_end']=pd.to_datetime(['2022-12-31','2023-12-31','2024-12-31'])
     d['filing_date']=pd.to_datetime(['2023-04-30','2024-04-30','2025-04-30'])
     d['company_age']=[3.,4.,5.];d['profitable']=[0.,0.,1.]
+    d['net_income_prior']=[10.,-20.,0.]
     d['same_day_version_ambiguity']=False
     return d
 
@@ -67,3 +68,16 @@ def model_view_artifacts(destination,mode='forward',inference=True):
     if not inference:
         d=pd.read_csv(destination/'model_coefficients.csv');d['inference_reliable']=False
         d.to_csv(destination/'model_coefficients.csv',index=False)
+
+
+def incompatible_previous_model(destination):
+    from venturelens.storage import write_json
+    write_json(destination/'previous_model_parameters.json',{'tasks':{'regression':{'mode':'forward'}}})
+    write_json(destination/'regression_parameters.json',{'mode':'retrospective'})
+
+
+def company_history_rows():
+    from venturelens.metrics import compute_metrics
+    d=reports()
+    for field in ['revenue_recent','net_income_recent']:d[field]=d[field]*1000
+    return compute_metrics(d)

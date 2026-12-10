@@ -7,82 +7,78 @@
     "test_start": "2024-07-01T00:00:00",
     "unit": "整季度时间块",
     "purged": 499,
-    "rule": "60/20/20季度数；标签披露严格早于后续阶段起点"
+    "rule": "沿用冻结时间边界；标签披露严格早于后续阶段起点"
   },
   "tasks": {
     "regression": {
       "passed": true,
       "reasons": [],
-      "n": 1337,
-      "companies": 743,
+      "n": 1367,
+      "companies": 761,
       "split_n": {
-        "train": 418,
-        "validation": 209,
-        "test": 220,
-        "purged": 490
+        "train": 434,
+        "validation": 211,
+        "test": 226,
+        "purged": 496
       },
       "classes": {},
-      "parameters": 6,
+      "parameters": 4,
       "features": [
         "log_revenue",
         "log_assets",
-        "company_age",
-        "zero_revenue",
-        "cash_asset_ratio"
+        "profitable_t"
       ],
       "feature_missing": {
         "log_revenue": 0.0014545454545454545,
         "log_assets": 0.0036363636363636364,
-        "company_age": 0.0,
-        "zero_revenue": 0.0014545454545454545,
-        "cash_asset_ratio": 0.025454545454545455
+        "profitable_t": 0.0
       }
     },
     "classification": {
       "passed": true,
       "reasons": [],
-      "n": 1338,
-      "companies": 744,
+      "n": 1368,
+      "companies": 762,
       "split_n": {
-        "train": 419,
-        "validation": 209,
-        "test": 220,
-        "purged": 490
+        "train": 435,
+        "validation": 211,
+        "test": 226,
+        "purged": 496
       },
       "classes": {
         "train": {
-          "0": 354,
-          "1": 65
+          "0": 367,
+          "1": 68
         },
         "validation": {
-          "0": 189,
+          "0": 191,
           "1": 20
         },
         "test": {
-          "0": 191,
-          "1": 29
+          "0": 195,
+          "1": 31
         }
       },
-      "parameters": 6,
+      "parameters": 4,
       "features": [
         "log_revenue",
         "log_assets",
-        "company_age",
-        "zero_revenue",
-        "cash_asset_ratio"
+        "profitable_t"
       ],
       "feature_missing": {
         "log_revenue": 0.0014545454545454545,
         "log_assets": 0.0036363636363636364,
-        "company_age": 0.0,
-        "zero_revenue": 0.0014545454545454545,
-        "cash_asset_ratio": 0.025454545454545455
+        "profitable_t": 0.0
       }
     }
   },
   "removed_features": {
-    "debt_asset_ratio": "训练少数类/参数预算（事前特征优先级缩减）"
+    "company_age": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+    "zero_revenue": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+    "cash_asset_ratio": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+    "debt_asset_ratio": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入"
   },
+  "feature_policy": "固定三个共同输入：本期营收、本期总资产、本期是否盈利；年龄仅用于样本定义",
   "passed": true,
   "forward": {
     "mode": "forward",
@@ -93,82 +89,78 @@
       "test_start": "2024-07-01T00:00:00",
       "unit": "整季度时间块",
       "purged": 499,
-      "rule": "60/20/20季度数；标签披露严格早于后续阶段起点"
+      "rule": "沿用冻结时间边界；标签披露严格早于后续阶段起点"
     },
     "tasks": {
       "regression": {
         "passed": true,
         "reasons": [],
-        "n": 1337,
-        "companies": 743,
+        "n": 1367,
+        "companies": 761,
         "split_n": {
-          "train": 418,
-          "validation": 209,
-          "test": 220,
-          "purged": 490
+          "train": 434,
+          "validation": 211,
+          "test": 226,
+          "purged": 496
         },
         "classes": {},
-        "parameters": 6,
+        "parameters": 4,
         "features": [
           "log_revenue",
           "log_assets",
-          "company_age",
-          "zero_revenue",
-          "cash_asset_ratio"
+          "profitable_t"
         ],
         "feature_missing": {
           "log_revenue": 0.0014545454545454545,
           "log_assets": 0.0036363636363636364,
-          "company_age": 0.0,
-          "zero_revenue": 0.0014545454545454545,
-          "cash_asset_ratio": 0.025454545454545455
+          "profitable_t": 0.0
         }
       },
       "classification": {
         "passed": true,
         "reasons": [],
-        "n": 1338,
-        "companies": 744,
+        "n": 1368,
+        "companies": 762,
         "split_n": {
-          "train": 419,
-          "validation": 209,
-          "test": 220,
-          "purged": 490
+          "train": 435,
+          "validation": 211,
+          "test": 226,
+          "purged": 496
         },
         "classes": {
           "train": {
-            "0": 354,
-            "1": 65
+            "0": 367,
+            "1": 68
           },
           "validation": {
-            "0": 189,
+            "0": 191,
             "1": 20
           },
           "test": {
-            "0": 191,
-            "1": 29
+            "0": 195,
+            "1": 31
           }
         },
-        "parameters": 6,
+        "parameters": 4,
         "features": [
           "log_revenue",
           "log_assets",
-          "company_age",
-          "zero_revenue",
-          "cash_asset_ratio"
+          "profitable_t"
         ],
         "feature_missing": {
           "log_revenue": 0.0014545454545454545,
           "log_assets": 0.0036363636363636364,
-          "company_age": 0.0,
-          "zero_revenue": 0.0014545454545454545,
-          "cash_asset_ratio": 0.025454545454545455
+          "profitable_t": 0.0
         }
       }
     },
     "removed_features": {
-      "debt_asset_ratio": "训练少数类/参数预算（事前特征优先级缩减）"
+      "company_age": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+      "zero_revenue": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+      "cash_asset_ratio": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入",
+      "debt_asset_ratio": "2026-12-10用户确认精简为营收、资产、盈利状态三个输入"
     },
+    "feature_policy": "固定三个共同输入：本期营收、本期总资产、本期是否盈利；年龄仅用于样本定义",
     "passed": true
   }
 }

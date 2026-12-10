@@ -69,9 +69,9 @@ def metric_dictionary():
     mapping={f'{key}_{suffix}':raw for key,pair in FIELDS.items() for suffix,raw in zip(['recent','prior'],pair)}
     items=[{'field': k, 'raw_columns': v[0], 'source_columns':','.join(mapping.get(c,c) for c in v[0].split(',')), 'formula': v[1], 'unit': v[2],
                           'denominator_rule': '缺失、非有限或<=0返回NA；平均资产需要两期非负' if k not in ['revenue_usd','revenue_change_usd','new_revenue','profitable','company_age'] else '按公式，缺失保持NA',
-                          'meaning': v[3], 'model_use': k in ['revenue_growth','cash_asset_ratio','debt_asset_ratio','company_age','profitable']}
+                          'meaning': v[3], 'model_use': k in ['revenue_usd','profitable']}
                          for k,v in METRICS.items()]
     items.extend({'field':k,'raw_columns':raw,'source_columns':raw,'formula':'SEC原值转数值；异常隔离，不覆盖source',
                   'unit':'名义USD','denominator_rule':'不适用；非有限/无从核验负值设NA（净利润可负）','meaning':'原始财务披露字段',
-                  'model_use':k in ['revenue_recent','assets_recent','cash_recent']} for k,raw in mapping.items())
+                  'model_use':k in ['revenue_recent','assets_recent','net_income_recent']} for k,raw in mapping.items())
     return pd.DataFrame(items)

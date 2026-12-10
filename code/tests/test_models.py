@@ -33,3 +33,14 @@ def test_bootstrap_uses_frozen_classification_threshold():
     ci=bootstrap_ci(test,'classification',model,base,iterations=30,threshold=.25)
     row=next(x for x in ci if x['metric']=='f1')
     assert row['threshold']==.25 and row['delta_p025']>0
+
+
+def test_incompatible_old_model_leaves_readable_empty_comparison(monkeypatch,tmp_path):
+    import pandas as pd
+    from venturelens.models import compare_previous_model
+    from fixtures.builders import incompatible_previous_model
+    incompatible_previous_model(tmp_path)
+    monkeypatch.setattr('venturelens.models.ARTIFACTS',tmp_path)
+    compare_previous_model(pd.DataFrame())
+    comparison=pd.read_csv(tmp_path/'model_simplification_comparison.csv')
+    assert comparison.empty and 'metric' in comparison.columns
