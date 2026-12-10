@@ -201,3 +201,19 @@ Docker最终一键构建启动成功且healthy，首页与健康端点HTTP200；
 验证命令：uv run --frozen --no-sync --cache-dir .cache/uv pytest code/tests/test_app.py code/tests/test_presentation.py -q --tb=short --junitxml=tmp/test_dataset_labels.xml：24 passed，6.61秒，12条已有importlib元数据弃用警告。网站防御性句式扫描通过，git diff --check通过。数据与模型性能/参数文件相对445e183变更0处，本轮未重新训练。
 
 docker compose up --build -d --wait完成，容器healthy，健康接口HTTP200。浏览器刷新后核对实际经营数据标题、回归/分类任务的测试集与训练/验证数量、日期、营收误差及盈利图；窄屏图标题和图例分开显示。运行记录采集初次按GBK解码Docker输出失败，显式指定UTF-8后完成。README和界面说明同步；保留会话前README端口示例删除，不混入本次提交。
+
+## 20页答辩稿与配乐字幕视频 · 2026-12-10
+
+按课程PDF三页要求，完成中文20页未来风格PPT、20页PDF、150秒项目视频和20段SRT/JSON字幕。两位成员的姓名、学号、分工及公开仓库链接保留可编辑占位；公开发布由用户执行。视频采用最新要求：仅音乐与精简字幕，无配音、人物或合成语音。结构包含灵感、问题、数据收集、清洗探索、真实预测时点、训练/验证/测试、两类统计模型、系数解释、基准对照、方案精简、网页应用、工程过程、AI使用和限制。
+
+已用skill-installer下载两项技能到项目根：ppt-design-skill、remotion-best-practices。PPT技能上游MIT LICENSE已保存。Remotion技能仓库未附独立许可，文档保留本地并加入Git排除；运行时另保留官方许可。下载后通过git ls-remote记录main版本，本地187个技能文件的SHA256见deliverables/source/skill_versions.json。额外整库ZIP在线复核下载停滞后中止，未宣称远端逐文件复核完成。
+
+事实采集命令：根项目环境执行code/delivery/collect_facts.py。来源为现有冻结CSV/JSON与git log；全有效面板4,971公司财年/2,809家、初创4,350公司财年/2,568家、主测试226条/219家、共同测试220条/214家。data仍6,472,917 bytes；模型参数与数值产物未重训。独立只读审查复算主测试、共同测试、时点、优势比和GoSun估计，未发现未解决的重要事实错误。
+
+媒体环境由code/delivery/pyproject.toml与uv.lock管理，Python3.13.5、pptx-designer1.0.0b11。build_deck.py生成20页、5张原生可编辑图表与20页讲者备注；PowerPoint COM导出PDF/PNG，Poppler再次渲染最终PDF。逐页检查1–20页，修复第6页挤行、第7页覆盖率坐标、第10页文本框边界、第14页孤行；第18页加入真实网页截图及2026条件几何尺度估计注释。最终几何边界0越界，PPT/PDF均20页；完整检查见ppt_tasks/venturelens-defense/visual-review.md。
+
+视频Remotion4.0.549，源码及npm锁文件位于code/delivery/video。make_music.py使用振荡器及seed42噪声合成原创96BPM电子配乐，无外部采样。prepare_video.py复制本地素材并导出字幕。npx tsc --noEmit通过；先渲染20段检查帧，再执行npm run render -- --concurrency=2。FFprobe实际150.016秒、4500帧、1920×1080、30fps、H264视频与AAC双声道；MP4为16,629,018 bytes。FFmpeg全片解码成功，综合响度−18.07 LUFS、真峰值−4.51 dBTP；字幕20段，无重叠或越界。verify_delivery.py通过，结果保存deliverables/source/verification.json。
+
+失败及恢复：create-video模板克隆ECONNRESET后按官方空白工程结构初始化；初次npm部分安装缺previewEntry.js，npm ci修复；uv原生轮子下载停滞，使用bootstrap_wheels.py按锁文件URL下载并校验SHA256后离线安装。GitHub API许可元数据查询遇403限流，停止该API请求，保留官方README与实际可读的许可证。网页模型页截图未成功，应用页采用已保存的真实企业页截图与可编辑趋势图。根uv运行在受限环境无输出后终止，使用现有根虚拟环境直接完成测试。
+
+最终验证：.venv/Scripts/python.exe -X utf8 -m pytest code/tests -q --tb=short --junitxml=tmp/delivery_tests.xml：51 passed，19.45秒，12条原有importlib元数据弃用警告。根/媒体uv lock --check --offline分别解析61/12包通过。docker compose up --build -d --wait完成，容器healthy；本轮将媒体与技能目录从网页Docker构建上下文排除。正式报告同步交付状态，仍7页，更新末页渲染核对。媒体源码、双环境重建步骤、许可与占位说明见deliverables/README.md。仅维护本地Git，并保留会话前README端口示例删除。

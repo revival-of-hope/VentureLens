@@ -1,0 +1,17 @@
+task_type: presentation
+title: "VentureLens期末答辩与项目短片"
+language: "zh-CN"
+audience: "统计分析与建模课程教师及同学"
+scenario: "20页答辩；150秒配乐字幕项目展示"
+research_required: false
+research_question: ""
+generation_mode: Build
+direction_confirmation_required: false
+direction_confirmation: "用户指定未来风格，其余排版授权代理敲定"
+theme_lock_version: 1
+resolved_theme_path: "deliverables/source/resolved_theme.json"
+resolved_theme_fingerprint: "51d0955e5df01b2494077fe913528b09cdb4597397c8663244c0ce2ab5ae2432"
+resolved_theme_seed: 42
+pptx_designer_version: "1.0.0b11"
+pptx_designer_module_path: "code/delivery/.venv/Lib/site-packages/pptx_designer"
+status: RENDERED_AND_REVIEWED

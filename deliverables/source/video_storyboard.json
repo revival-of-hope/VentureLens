@@ -1,0 +1,162 @@
+[
+  {
+    "scene": 1,
+    "start_seconds": 0.0,
+    "duration_seconds": 7.5,
+    "title": "从公开年报，读懂年轻企业",
+    "subtitle": "VentureLens · 统计分析与建模期末项目",
+    "graphic": "opening"
+  },
+  {
+    "scene": 2,
+    "start_seconds": 7.5,
+    "duration_seconds": 7.5,
+    "title": "灵感：让经营判断有据可查",
+    "subtitle": "从收入、赚亏和公开证据，理解企业经营。",
+    "graphic": "inspiration"
+  },
+  {
+    "scene": 3,
+    "start_seconds": 15.0,
+    "duration_seconds": 7.5,
+    "title": "两个问题，连接两类统计模型",
+    "subtitle": "先读懂已披露的经营情况，再检验后续年度。",
+    "graphic": "questions"
+  },
+  {
+    "scene": 4,
+    "start_seconds": 22.5,
+    "duration_seconds": 7.5,
+    "title": "沿着课程流程，完成分析与应用",
+    "subtitle": "数据收集、探索、预处理、建模、评估优化与原型。",
+    "graphic": "process"
+  },
+  {
+    "scene": 5,
+    "start_seconds": 30.0,
+    "duration_seconds": 7.5,
+    "title": "数据来自 SEC 众筹企业年度披露",
+    "subtitle": "下载31个季度；一条公司财年记录对应企业的一年。",
+    "graphic": "source"
+  },
+  {
+    "scene": 6,
+    "start_seconds": 37.5,
+    "duration_seconds": 7.5,
+    "title": "从原始申报，整理成可追溯样本",
+    "subtitle": "保留原值与来源；历史展示和预测使用各自的版本视图。",
+    "graphic": "flow"
+  },
+  {
+    "scene": 7,
+    "start_seconds": 45.0,
+    "duration_seconds": 7.5,
+    "title": "零收入、亏损与缺失，分别处理",
+    "subtitle": "保留真实零值和负利润，逐项记录缺失与异常原因。",
+    "graphic": "quality"
+  },
+  {
+    "scene": 8,
+    "start_seconds": 52.5,
+    "duration_seconds": 7.5,
+    "title": "界面聚焦四个容易理解的指标",
+    "subtitle": "先看收入、赚亏、变化与规模，详细分析放进报告。",
+    "graphic": "metrics"
+  },
+  {
+    "scene": 9,
+    "start_seconds": 60.0,
+    "duration_seconds": 7.5,
+    "title": "2025年，盈利企业占少数",
+    "subtitle": "成立0–10年的457家披露企业中，65家净利润为正。",
+    "graphic": "eda"
+  },
+  {
+    "scene": 10,
+    "start_seconds": 67.5,
+    "duration_seconds": 7.5,
+    "title": "预测从当时已经披露的信息出发",
+    "subtitle": "下一财年期末须晚于基线披露；未来年报只提供结果标签。",
+    "graphic": "time"
+  },
+  {
+    "scene": 11,
+    "start_seconds": 75.0,
+    "duration_seconds": 7.5,
+    "title": "训练、验证、测试，各有明确用途",
+    "subtitle": "按披露时间划分；训练与测试共有27家企业的不同年度。",
+    "graphic": "split"
+  },
+  {
+    "scene": 12,
+    "start_seconds": 82.5,
+    "duration_seconds": 7.5,
+    "title": "三项共同输入，保留两类模型",
+    "subtitle": "营收和资产取log(1+x)，盈利状态保留为0或1。",
+    "graphic": "models"
+  },
+  {
+    "scene": 13,
+    "start_seconds": 90.0,
+    "duration_seconds": 7.5,
+    "title": "本期营收与后续营收呈正关联",
+    "subtitle": "OLS解释下一年log(1+营收)，控制本期资产与盈利状态。",
+    "graphic": "ols"
+  },
+  {
+    "scene": 14,
+    "start_seconds": 97.5,
+    "duration_seconds": 7.5,
+    "title": "本期盈利，与后续盈利呈正关联",
+    "subtitle": "条件优势比用于解释关联；盈利概率由完整模型计算。",
+    "graphic": "logit"
+  },
+  {
+    "scene": 15,
+    "start_seconds": 105.0,
+    "duration_seconds": 7.5,
+    "title": "测试集上，简单对照的营收误差更小",
+    "subtitle": "同一批226条记录上，多元线性回归的美元误差更大。",
+    "graphic": "regression"
+  },
+  {
+    "scene": 16,
+    "start_seconds": 112.5,
+    "duration_seconds": 7.5,
+    "title": "31条盈利记录，模型识别出12条",
+    "subtitle": "概率误差低于常数基准；阈值判断与本期状态规则一致。",
+    "graphic": "classification"
+  },
+  {
+    "scene": 17,
+    "start_seconds": 120.0,
+    "duration_seconds": 7.5,
+    "title": "精简后，在共同测试记录上重新比较",
+    "subtitle": "5项输入改为3项；新旧方案的表现和样本口径一并保留。",
+    "graphic": "optimization"
+  },
+  {
+    "scene": 18,
+    "start_seconds": 127.5,
+    "duration_seconds": 7.5,
+    "title": "在网页中，先看实际披露，再看模型估计",
+    "subtitle": "真实GoSun年报示例；2026年数字为模型条件估计。",
+    "graphic": "application"
+  },
+  {
+    "scene": 19,
+    "start_seconds": 135.0,
+    "duration_seconds": 7.5,
+    "title": "让项目能够复现，也便于继续修改",
+    "subtitle": "数据、代码、参数和本地提交记录，共同支撑项目过程。",
+    "graphic": "reproducibility"
+  },
+  {
+    "scene": 20,
+    "start_seconds": 142.5,
+    "duration_seconds": 7.5,
+    "title": "让经营判断，回到事实与证据",
+    "subtitle": "众筹披露样本 · 名义美元 · 数据冻结于2026-12-02",
+    "graphic": "ending"
+  }
+]

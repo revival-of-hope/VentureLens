@@ -118,7 +118,11 @@ UI只读本地产物；刷新页面不下载、不训练。CSV下载反映当前
 
 `code/`为源码及离线测试；`data/source/`保留原字段与accession溯源，`data/processed/`为面板和最小模型样本；`artifacts/`存审计、划分、指标、参数JSON及图表数据；`docs/`存方法、限制、执行记录、报告和演示脚本。
 
-课程要求公开GitHub/Gitee由用户负责；本项目维护本地Git。PPT与5分钟以内视频按用户要求留到最后，不声称已完成。正式报告为 `docs/report.pdf`，可通过report命令从当前正文和真实统计结果重新生成；逐页渲染检查记录见progress。本地仓库尚不代表已公开。
+课程要求公开GitHub/Gitee由用户负责；本项目维护本地Git。20页未来风格答辩稿见 [PPTX](deliverables/VentureLens_Defense_20slides.pptx)，配套 [PDF](deliverables/VentureLens_Defense_20slides.pdf) 可直接预览。两位成员的姓名、学号、分工和公开仓库链接保留可编辑占位。
+
+项目短片为 [2分30秒配乐字幕视频](deliverables/VentureLens_Project_Video.mp4)，1080p、30fps，无配音与人物出镜；包含灵感、数据、清洗探索、模型、测试评估、优化和网页应用。字幕另存 [SRT](deliverables/VentureLens_Project_Video.srt)。相关技能已下载至项目根目录，来源、重建命令与检查记录见 [媒体交付说明](deliverables/README.md)。
+
+正式报告为 `docs/report.pdf`，可通过report命令从当前正文和真实统计结果重新生成；逐页渲染检查记录见progress。
 
 ## 许可与来源限制
 

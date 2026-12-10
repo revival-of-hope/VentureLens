@@ -7,3 +7,9 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 *.log
+code/delivery/.venv/
+code/delivery/video/node_modules/
+code/delivery/video/build/
+code/delivery/video/public/
+deliverables/.render-cache/
+remotion-best-practices/

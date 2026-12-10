@@ -23,6 +23,9 @@ def reports(panel=None):
     period_matches=sum(bool(x.get('period_verified')) for x in observations)
     rows=len(panel) if panel is not None else 0
     companies=panel.cik.nunique() if panel is not None else 0
+    delivery=DOCS.parent/'deliverables'
+    media_ready=all((delivery/name).is_file() for name in ['VentureLens_Defense_20slides.pptx','VentureLens_Project_Video.mp4'])
+    media_status=('已生成20页可编辑PPT及150秒配乐字幕视频，见deliverables；两位成员姓名、学号、分工与公开仓库链接保留占位。' if media_ready else '答辩PPT与项目视频以deliverables目录中的实际文件为准。')
     audit=f'''# 数据可行性审计
 
 冻结日：{FREEZE_DATE}。Python {platform.python_version()}。来源：[SEC Crowdfunding Offerings Data Sets]({INDEX_URL})。
@@ -150,11 +153,11 @@ OLS连续变量按训练标准差解释；log目标系数的exp(beta)-1是条件
 
 ## 团队协作、过程与AI使用
 
-当前由用户提出需求、提供课程PDF并确认范围，AI代理实现代码与文档。成员身份、分工与课堂模型清单尚未提供，不能虚构。真实执行过程见 `docs/progress.md`；本地Git提交可作为后续过程证据。AI用于代码编写、检查、文档整理；数值结果只能来自真实CLI运行。公开GitHub/Gitee仓库由用户完成，PPT及不超过5分钟视频按用户要求留到最后。课程要求组员不超过4人、介绍10分钟和问答5分钟，以课程实际通知为准。
+当前由用户提出需求、提供课程PDF并确认范围，AI代理实现代码与文档。已确认两位成员，姓名、学号与具体分工待填写；课堂模型清单尚未提供。真实执行过程见 `docs/progress.md`；本地Git提交记录开发节点。AI用于代码编写、检查、文档整理、PPT设计、字幕和原创配乐生成；数值结果来自真实CLI运行。公开GitHub/Gitee仓库由用户完成。课程要求介绍10分钟和问答5分钟，以课程实际通知为准。
 
 ## 交付状态
 
-代码、数据和分析产物以实际文件为准；本报告Markdown可重建，运行 `python code/venturelens_cli.py report` 生成课程正式报告 `docs/report.pdf`。PPT、视频、远程仓库发布不作为本轮完成项。不得将测试合成数据作为分析结果。
+代码、数据和分析产物以实际文件为准；本报告Markdown可重建，运行 `python code/venturelens_cli.py report` 生成课程正式报告 `docs/report.pdf`。{media_status} 视频无配音和人物出镜。公开仓库由用户发布，当前维护本地Git。
 '''
     (DOCS/'report.md').write_text(report,encoding='utf-8')
     (ARTIFACTS/'model_details.md').write_text(report,encoding='utf-8')

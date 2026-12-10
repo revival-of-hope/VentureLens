@@ -1,0 +1,11 @@
+{
+  "title": "VentureLens — Evidence in Motion",
+  "duration_seconds": 150,
+  "tempo_bpm": 96,
+  "seed": 42,
+  "sample_rate": 44100,
+  "voice": false,
+  "origin": "项目内通过振荡器和确定性噪声合成的原创配乐；无外部采样。",
+  "chords": "Am – F – C – G",
+  "normalization": "FFmpeg loudnorm I=-18 LUFS, TP=-1.5 dBTP, LRA=8"
+}

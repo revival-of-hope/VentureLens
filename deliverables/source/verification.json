@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "source_hash_checks": {
+    "data/processed/company_year.csv": true,
+    "artifacts/model_metrics.csv": true,
+    "artifacts/model_coefficients.csv": true,
+    "artifacts/model_simplification_comparison.csv": true,
+    "artifacts/split_manifest.csv": true
+  },
+  "data_bytes": 6472917,
+  "pptx": {
+    "slides": 20,
+    "native_charts": 5,
+    "speaker_notes": 20,
+    "shapes_outside_canvas": [],
+    "editable_member_placeholders": 2
+  },
+  "pdf_pages": 20,
+  "pdf_preview_pages": 20,
+  "video": {
+    "duration_seconds": 150.016,
+    "frames": 4500,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "codec": "h264",
+    "audio": "aac stereo",
+    "full_decode": "passed",
+    "loudness_lufs": -18.07,
+    "true_peak_dbtp": -4.51,
+    "narration": false
+  },
+  "captions": 20,
+  "video_review_frames": 20,
+  "skill_local_hashes_verified": true,
+  "skill_remote_archive_comparison": "not_completed",
+  "versions": {
+    "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "node": "v26.13.0"
+  },
+  "artifacts": {
+    "VentureLens_Defense_20slides.pptx": {
+      "bytes": 148858,
+      "sha256": "52b27bac0a3adc5e9800b1f13dd3725da64e80f0054d8b4cee36cce5a53be076"
+    },
+    "VentureLens_Defense_20slides.pdf": {
+      "bytes": 436791,
+      "sha256": "cf3d42022ef79d555a181b77c6f7627aac47487811930aaa31aa7bc7698d4fd7"
+    },
+    "VentureLens_Project_Video.mp4": {
+      "bytes": 16629018,
+      "sha256": "abcf2e77f442ea725ab9c5604f38c0fa223cb34d8fb3e4f4104a0e01a5dda611"
+    },
+    "VentureLens_Project_Video.srt": {
+      "bytes": 2120,
+      "sha256": "ddabb6d0542f110868aaab40631e2e1c89d9efb635bd47961b84d82c73bb1c7d"
+    }
+  },
+  "project_tests": {
+    "passed": 51,
+    "warnings": 12,
+    "seconds": 19.45,
+    "junit": "test_results.xml"
+  },
+  "container": {
+    "health_http_status": 200,
+    "status": "healthy"
+  }
+}

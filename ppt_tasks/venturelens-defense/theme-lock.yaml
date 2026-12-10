@@ -1,0 +1,14 @@
+version: 1
+status: USER_DELEGATED
+user_confirmed_at: "2026-12-10"
+visual_thesis: "未来研究航图：深色背景、冷青轨道、原生统计图表"
+style_input: "dark-tech"
+seed: 42
+font_family: "Microsoft YaHei"
+slide_total: 20
+video_seconds_target: 150
+resolved_theme_path: "deliverables/source/resolved_theme.json"
+forbidden_patterns:
+  - "重复卡片网格"
+  - "微小中文正文"
+  - "伪造团队、开源和模型优异表现"
