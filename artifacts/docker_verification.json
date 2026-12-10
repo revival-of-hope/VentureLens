@@ -1,12 +1,12 @@
 {
-  "verified_at": "2026-12-10T14:41:07.714376+08:00",
+  "verified_at": "2026-12-10T15:20:30.778441+08:00",
   "url": "http://localhost:8501",
   "startup_command": "docker compose up --build -d --wait",
   "startup_exit_code": 0,
   "image": {
     "name": "venturelens:0.1.0",
-    "id": "sha256:a9399c4551b41eb5ec0c2c1453ce32395a3cb58e676bd27e17e8f3a954803958",
-    "bytes": 299474873
+    "id": "sha256:108c1e7c67de6a1c30e5ee92e5ff3c7aa30e79fcb086c3d864fc40fae7b30fd9",
+    "bytes": 299475384
   },
   "container": {
     "name": "venturelens-web-1",
@@ -68,6 +68,10 @@
     "final_chart_check": {
       "passed": 11,
       "seconds": 1.25
+    },
+    "latest_ui_copy": {
+      "passed": 24,
+      "seconds": 6.61
     }
   },
   "browser_verification": "interface_verification.json"

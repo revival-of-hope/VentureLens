@@ -81,8 +81,10 @@ def test_classification_counts_agree_with_saved_predictions():
     threshold=read_json(ROOT/'artifacts/classification_diagnostics.json')['threshold']
     counts=classification_counts(d.profitable_target,d.model_prediction,threshold)
     text=' '.join(x.value for x in app.markdown)
-    assert f'找出了其中 {counts["identified"]} 家次' in text
-    assert f'把 {counts["false_positive"]} 家次' in text
+    assert f'正确识别了 {counts["identified"]} 条' in text
+    assert f'另有 {counts["false_positive"]} 条' in text
+    assert f'测试集结果：{len(d)} 条记录' in text
+    assert any('模型在测试集上的表现'==item.value for item in app.title)
     assert len(app.slider)==0
 
 

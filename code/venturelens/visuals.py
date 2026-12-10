@@ -183,22 +183,23 @@ def simple_error_bars(model_error, baseline_error, retrospective=False):
     values=[baseline_error,model_error]
     fig=go.Figure(go.Bar(y=['沿用上期营收' if retrospective else '沿用本期营收','多元线性回归'],x=values,orientation='h',
         marker_color=[GRAY,BLUE],text=[money(x) for x in values],textposition='outside',cliponaxis=False,
-        hovertemplate='%{y}<br>平均相差 $%{x:,.0f}<extra></extra>'))
+        hovertemplate='%{y}<br>测试集平均营收误差 $%{x:,.0f}<extra></extra>'))
+    fig.update_layout(title=dict(text='同一测试集的平均营收误差',font=dict(size=14)))
     fig.update_xaxes(visible=False,range=[0,max(1,max(values))*1.35])
     fig.update_yaxes(autorange='reversed',showgrid=False)
-    return finish(fig,240)
+    return finish(fig,260).update_layout(margin=dict(t=45))
 
 
 def simple_classification_bars(model_counts, baseline_counts, retrospective=False):
-    labels=['找到实际盈利','漏掉实际盈利','误判为盈利']
+    labels=['正确识别盈利','漏判盈利','误判盈利']
     fig=go.Figure()
     for name,counts,color in [('沿用上期状态' if retrospective else '沿用本期状态',baseline_counts,GRAY),('逻辑回归',model_counts,BLUE)]:
         values=[counts['identified'],counts['missed'],counts['false_positive']]
         fig.add_bar(y=labels,x=values,name=name,orientation='h',marker_color=color,
-                    text=[f'{x} 家次' for x in values],textposition='outside',cliponaxis=False,
-                    hovertemplate='%{y}：%{x} 家次<extra>'+name+'</extra>')
+                    text=[f'{x} 条' for x in values],textposition='outside',cliponaxis=False,
+                    hovertemplate='测试集%{y}：%{x} 条<extra>'+name+'</extra>')
     maximum=max(*(c[k] for c in [model_counts,baseline_counts] for k in ['identified','missed','false_positive']),1)
-    fig.update_layout(barmode='group',bargap=.35)
+    fig.update_layout(barmode='group',bargap=.35,title=dict(text='同一测试集的盈利判断结果',font=dict(size=14)))
     fig.update_xaxes(visible=False,range=[0,maximum*1.35])
     fig.update_yaxes(autorange='reversed',showgrid=False)
-    return finish(fig,300)
+    return finish(fig,330).update_layout(margin=dict(t=75),legend=dict(y=1.18))

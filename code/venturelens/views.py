@@ -45,6 +45,7 @@ def render_company(panel, data_dir, artifacts):
         st.session_state.pop('estimate_for',None)
         st.session_state['active_report']=context
     st.subheader(str(target['name']))
+    st.caption('以下为所选财年年报中已披露的实际数据。')
     st.write(company_summary(target))
     with st.container(key='company_metrics'):
         a,b,c,d=st.columns(4)
@@ -60,14 +61,14 @@ def render_company(panel, data_dir, artifacts):
             st.metric('营收同比',growth);st.caption('收入相比上一年的变化')
         with d:
             st.metric('总资产',money(target.assets_recent));st.caption('财年末拥有多少资产')
-    st.subheader('收入和赚亏，这几年怎样变化？')
+    st.subheader('历年实际营收与净利润')
     plot(v.company_history(history,'收入与利润'),'company_history')
     valid=int(history[['revenue_usd','net_income_recent']].notna().all(axis=1).sum())
     missing=1-valid/len(history)
     lo=int(history.fiscal_year.min());hi=int(history.fiscal_year.max())
     st.caption(f'{lo}–{hi} 财年，已披露 {len(history)} 期，其中 {valid} 期收入和利润齐全，暂缺 {missing:.0%}。金额为名义美元，来源 SEC。')
     retrospective=read_json(artifacts/'model_card.json',{}).get('mode')=='retrospective'
-    if st.button('查看本期历史估计' if retrospective else '查看下一财年估计',key='show_estimate'):
+    if st.button('查看本期历史估计' if retrospective else '查看模型对下一财年的估计',key='show_estimate'):
         st.session_state['estimate_for']=(cik,str(period))
     if st.session_state.get('estimate_for')==(cik,str(period)):
         render_estimate(target,data_dir,artifacts)
@@ -102,14 +103,14 @@ def render_estimate(target, data_dir, artifacts):
     required=list(dict.fromkeys(c for state in states.values() for c in state.get('features',[])))
     if not required or pd.isna(base.company_age) or row[required].isna().any(axis=None):
         st.info('估计需要营收、总资产和净利润齐全。当前年报有资料暂缺，请选择其他财年。');return
-    title='本报告财年的历史估计' if retrospective else '下一财年的估计'
+    title='模型估计：本报告财年的历史结果' if retrospective else '模型估计：下一财年的营收与盈利概率'
     st.subheader(title)
     st.caption(f'估计依据：财年截至 {str(base.period_end)[:10]}，首次披露于 {str(base.filing_date)[:10]}。')
     if base.accession!=target.accession:
         st.caption('这份年报有修订。上方展示修订后的财务，估计采用首次披露的营收、资产和盈利状态。')
     if retrospective:st.caption('使用同一报告内的上一年财务，两期数据同时披露。')
     a,b=st.columns(2)
-    for task,column,label in [('regression',a,'营收估计'),('classification',b,'盈利可能性')]:
+    for task,column,label in [('regression',a,'模型估计的营收'),('classification',b,'模型估计的盈利概率')]:
         state=states[task]
         if not state:continue
         value=float(predict_saved(row,state)[0])
@@ -124,7 +125,7 @@ def render_estimate(target, data_dir, artifacts):
         for c,(lo,hi) in state.get('ranges',{}).items():
             if base[c]<lo or base[c]>hi:outside.append(c)
     if outside:st.caption('这家企业的部分经营数值超出模型训练时见过的范围，估计的参考性较弱。')
-    st.caption('营收由对数模型换算为美元。两个模型的实际误差见“看模型效果”。')
+    st.caption('营收由对数模型换算为美元。“看模型效果”展示两个模型在测试集上的误差与判断结果。')
 
 
 def render_models(artifacts):
@@ -147,18 +148,27 @@ def render_models(artifacts):
     if main.empty or predictions.empty:
         st.info('这个模型的测试记录暂缺，请重新运行 train 命令。');return
     n=int(main.n.iloc[0]);companies=int(main.companies.iloc[0])
+    diagnostic=read_json(artifacts/f'{task}_diagnostics.json',{})
+    ranges=diagnostic.get('split_ranges',{})
+    train_n=ranges.get('train',{}).get('n','资料暂缺')
+    validation_n=ranges.get('validation',{}).get('n','资料暂缺')
+    st.markdown(f'**以下为测试集结果：{n} 条记录，来自 {companies} 家企业。**')
+    st.caption(f'训练集 {train_n} 条用于学习规律，验证集 {validation_n} 条用于检查效果和选择设置，测试集用于最终评估。按年报披露时间先后划分。')
+    test_range=ranges.get('test',{})
+    if test_range.get('baseline_min') and test_range.get('baseline_max'):
+        st.caption(f'测试集输入年报披露于 {str(test_range["baseline_min"])[:10]} 至 {str(test_range["baseline_max"])[:10]}。')
     if task=='regression':
         error=metric_value(main,'model','usd_mae');baseline=metric_value(main,'baseline','usd_mae')
-        st.metric('每次估计，平均相差',money(error))
-        st.write('把本期营收沿用到下一财年，是这里使用的简单办法。下面比较两种办法的平均误差。' if not retrospective else
-                 '把上期营收沿用到本期，是这里使用的简单办法。下面比较两种办法的平均误差。')
+        st.metric('测试集平均营收误差',money(error))
+        st.caption('每条测试记录的预测营收与实际营收之差取绝对值后求平均，金额越小越好。')
+        st.write('简单对照：把本期营收作为下一财年的预测值。两种办法使用相同测试记录。' if not retrospective else
+                 '简单对照：把上期营收作为本期的估计值。两种办法使用相同测试记录。')
         plot(v.simple_error_bars(error,baseline,retrospective),'model_error')
-        if error>baseline:st.write('这次测试中，简单办法的误差更小。')
-        elif error<baseline:st.write('这次测试中，模型的误差更小。')
-        else:st.write('这次测试中，两种办法的平均误差相同。')
-        st.caption('柱子越短，估计越接近实际。金额为美元。')
+        if error>baseline:st.write('在这个测试集上，简单对照的平均营收误差更小。')
+        elif error<baseline:st.write('在这个测试集上，模型的平均营收误差更小。')
+        else:st.write('在这个测试集上，两种办法的平均营收误差相同。')
+        st.caption('柱子越短，测试集上的平均误差越小。金额为美元。')
     else:
-        diagnostic=read_json(artifacts/'classification_diagnostics.json',{})
         threshold=diagnostic.get('threshold')
         if not isinstance(threshold,(int,float)) or not 0<=threshold<=1:
             st.info('盈利判断分界资料暂缺，请重新运行 train 命令。');return
@@ -166,13 +176,17 @@ def render_models(artifacts):
             st.info('本期盈利状态资料暂缺，请重新运行 train 命令。');return
         counts=classification_counts(predictions.profitable_target,predictions.model_prediction,threshold)
         baseline_counts=classification_counts(predictions.profitable_target,predictions.profitable_t,.5)
-        st.write(f'测试记录中，有 {counts["actual_profitable"]} 家次实际盈利。模型找出了其中 {counts["identified"]} 家次，漏掉了 {counts["missed"]} 家次。')
-        st.write(f'另外，模型把 {counts["false_positive"]} 家次实际亏损或持平的企业判断为盈利。')
+        st.write(f'测试集中，{counts["actual_profitable"]} 条记录实际盈利。模型正确识别了 {counts["identified"]} 条，漏判了 {counts["missed"]} 条。')
+        st.write(f'另有 {counts["false_positive"]} 条实际亏损或持平的记录，被模型误判为盈利。')
+        st.caption('简单对照：沿用输入年报中的盈利状态。两种办法使用相同测试记录。')
         plot(v.simple_classification_bars(counts,baseline_counts,retrospective),'model_counts')
-        if counts==baseline_counts:st.write('两种办法找到的盈利家次、漏判和误判家次相同。')
-        st.caption('简单办法沿用输入财年的盈利状态。找到的盈利家次越多越好，漏判和误判越少越好。')
-        st.caption(f'判断分界为盈利概率 {threshold:.0%}，在验证阶段选定。')
-    st.caption(f'成立0–10年的美国众筹企业，最终测试 {n} 条公司财年记录、{companies} 家企业。同一企业跨年出现按家次计数。来源 SEC。')
+        if counts==baseline_counts:st.write('在这个测试集上，两种办法的正确识别、漏判和误判记录数相同。')
+        st.caption('正确识别的盈利记录越多越好，漏判和误判记录越少越好。')
+        st.caption(f'模型把盈利概率达到 {threshold:.0%} 的记录判断为盈利；该分界在验证集上选定。')
+    st.caption('一条记录对应一家企业的一个财年。同一企业的不同年度分别计数。样本为成立0–10年的美国众筹企业，来源 SEC。')
+    overlap=diagnostic.get('train_test_overlapping_companies')
+    if overlap and not retrospective:
+        st.caption(f'训练集与测试集共有 {int(overlap)} 家企业，使用各自不同年度的记录；这里主要检验企业后续年度的表现。')
     detail=artifacts/'model_details.md'
     if detail.exists():
         st.download_button('下载模型详细说明',detail.read_bytes(),file_name='model_details.md',mime='text/markdown')

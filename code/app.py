@@ -37,7 +37,7 @@ page=st.sidebar.radio('浏览',PAGES,key='page',label_visibility='collapsed')
 def load_data(file_path,stamp):
     return read_csv(file_path)
 
-st.title('这家公司经营得怎样？' if page=='看企业' else '模型估计得准吗？')
+st.title('企业年报中的实际经营数据' if page=='看企业' else '模型在测试集上的表现')
 path=DATA/'processed'/'company_year.csv'
 if not path.exists():
     st.info('请先准备本地数据，再查看企业。')

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-10T14:41:07.714376+08:00",
+  "verified_at": "2026-12-10T15:20:30.778441+08:00",
   "banned_copy_matches": [],
   "raw_table_or_json_calls": [],
   "pages": [
@@ -25,5 +25,26 @@
     "shown": true
   },
   "review_critical": 0,
-  "review_important": 0
+  "review_important": 0,
+  "page_titles": [
+    "企业年报中的实际经营数据",
+    "模型在测试集上的表现"
+  ],
+  "test_set_notice": {
+    "n": 226,
+    "companies": 219,
+    "regression_train_n": 434,
+    "classification_train_n": 435,
+    "validation_n": 211,
+    "test_filing_range": [
+      "2024-07-19",
+      "2025-12-05"
+    ],
+    "train_test_company_overlap": 27
+  },
+  "ui_copy_tests": {
+    "passed": 24,
+    "seconds": 6.61
+  },
+  "browser_test_labels_verified": true
 }
