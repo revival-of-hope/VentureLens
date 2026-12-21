@@ -217,3 +217,11 @@ docker compose up --build -d --wait完成，容器healthy，健康接口HTTP200�
 失败及恢复：create-video模板克隆ECONNRESET后按官方空白工程结构初始化；初次npm部分安装缺previewEntry.js，npm ci修复；uv原生轮子下载停滞，使用bootstrap_wheels.py按锁文件URL下载并校验SHA256后离线安装。GitHub API许可元数据查询遇403限流，停止该API请求，保留官方README与实际可读的许可证。网页模型页截图未成功，应用页采用已保存的真实企业页截图与可编辑趋势图。根uv运行在受限环境无输出后终止，使用现有根虚拟环境直接完成测试。
 
 最终验证：.venv/Scripts/python.exe -X utf8 -m pytest code/tests -q --tb=short --junitxml=tmp/delivery_tests.xml：51 passed，19.45秒，12条原有importlib元数据弃用警告。根/媒体uv lock --check --offline分别解析61/12包通过。docker compose up --build -d --wait完成，容器healthy；本轮将媒体与技能目录从网页Docker构建上下文排除。正式报告同步交付状态，仍7页，更新末页渲染核对。媒体源码、双环境重建步骤、许可与占位说明见deliverables/README.md。仅维护本地Git，并保留会话前README端口示例删除。
+
+## 滚动时间验证 · 2026-12-21T15:01:53.669074+08:00
+
+目标年 [2022, 2023, 2024, 2025]；已生成 artifacts/rolling_validation.csv/json 与 docs/rolling_validation.md。
+
+## 滚动时间验证 · 2026-12-21T15:02:43.433892+08:00
+
+目标年 [2022, 2023, 2024, 2025]；已生成 artifacts/rolling_validation.csv/json 与 docs/rolling_validation.md。

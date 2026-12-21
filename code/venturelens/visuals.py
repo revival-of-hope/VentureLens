@@ -130,13 +130,44 @@ def benchmark_bars(rows,metric):
     fig.update_xaxes(title='平均绝对误差 · USD' if metric=='usd_mae' else 'Brier 概率误差',range=[0,float(np.nanmax(v))*1.3],tickformat='~s' if metric=='usd_mae' else '.2f');fig.update_yaxes(autorange='reversed',showgrid=False)
     return finish(fig,260)
 
+def regression_curve(parameters):
+    features=parameters.get('features',[])
+    coef=parameters.get('coefficients',[])
+    mean=parameters.get('mean',{})
+    std=parameters.get('std',{})
+    ranges=parameters.get('ranges',{})
+    required={'log_revenue','log_assets','profitable_t'}
+    fig=go.Figure()
+    if not required.issubset(set(features)) or len(coef)!=len(features)+1 or not ranges:
+        fig.add_annotation(text='预测曲线资料暂缺',showarrow=False)
+        return finish(fig,320)
+    index={name:i+1 for i,name in enumerate(features)}
+    high=float(ranges['log_revenue'][1])
+    grid=np.linspace(0.0,high,240)
+    z_rev=(grid-mean['log_revenue'])/std['log_revenue']
+    for state,label,color in [(0.0,'本期未盈利',GRAY),(1.0,'本期盈利',TEAL)]:
+        z_state=(state-mean['profitable_t'])/std['profitable_t']
+        pred_log=(coef[0]+coef[index['log_revenue']]*z_rev+
+                  coef[index['log_assets']]*0.0+coef[index['profitable_t']]*z_state)
+        pred=np.maximum(0,np.expm1(np.clip(pred_log,-700,700)))
+        current=np.expm1(grid)
+        fig.add_scatter(x=grid,y=np.log1p(pred),mode='lines',name=label,line=dict(color=color,width=2.5),
+                        customdata=np.column_stack([current,pred]),
+                        hovertemplate='本期营收 $%{customdata[0]:,.0f}<br>估计营收 $%{customdata[1]:,.0f}<extra>'+label+'</extra>')
+    ticks=[0,np.log1p(1e3),np.log1p(1e5),np.log1p(1e7)]
+    fig.update_xaxes(title='本期营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
+    fig.update_yaxes(title='后续年度估计营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
+    return finish(fig,360).update_layout(margin=dict(t=50),legend=dict(y=1.18))
+
+
 def predicted_actual(frame):
     fig=go.Figure(go.Scatter(x=np.log1p(frame.revenue_target),y=np.log1p(frame.predicted_usd),mode='markers',marker=dict(color=BLUE,opacity=.55,size=6),
         customdata=np.column_stack([frame.revenue_target,frame.predicted_usd,frame.cik]),hovertemplate='实际 $%{customdata[0]:,.0f}<br>估计 $%{customdata[1]:,.0f}<br>CIK %{customdata[2]}<extra></extra>'))
     maximum=max(float(np.log1p(frame.revenue_target).max()),float(frame.model_prediction.max()))
     fig.add_shape(type='line',x0=0,y0=0,x1=maximum,y1=maximum,line=dict(color=GRAY,dash='dot'));ticks=[0,np.log1p(1e3),np.log1p(1e5),np.log1p(1e7)]
     fig.update_xaxes(title='实际营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万']);fig.update_yaxes(title='估计营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
-    return finish(fig,310)
+    fig.update_layout(title=dict(text='测试集拟合：实际营收 vs 模型估计',font=dict(size=14)))
+    return finish(fig,360).update_layout(margin=dict(t=45))
 
 def curve_chart(curves,kind):
     if curves.empty or not {'curve','x','y'}.issubset(curves.columns):

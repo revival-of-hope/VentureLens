@@ -1,0 +1,352 @@
+{
+  "design": "expanding window by target label year: train <= y-2, validation y-1, test y",
+  "features": [
+    "log_revenue",
+    "log_assets",
+    "profitable_t"
+  ],
+  "folds": [
+    {
+      "task": "regression",
+      "target_year": 2022,
+      "status": "failed",
+      "reason": "训练参数预算不足"
+    },
+    {
+      "task": "regression",
+      "target_year": 2023,
+      "status": "evaluated",
+      "train_n": 243,
+      "validation_n": 191,
+      "test_n": 265,
+      "test_companies": 265
+    },
+    {
+      "task": "regression",
+      "target_year": 2024,
+      "status": "evaluated",
+      "train_n": 434,
+      "validation_n": 265,
+      "test_n": 243,
+      "test_companies": 243
+    },
+    {
+      "task": "regression",
+      "target_year": 2025,
+      "status": "evaluated",
+      "train_n": 699,
+      "validation_n": 243,
+      "test_n": 205,
+      "test_companies": 204
+    },
+    {
+      "task": "classification",
+      "target_year": 2022,
+      "status": "failed",
+      "reason": "训练参数预算不足"
+    },
+    {
+      "task": "classification",
+      "target_year": 2023,
+      "status": "failed",
+      "reason": "train分类少数类预算不足"
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "status": "evaluated",
+      "train_n": 435,
+      "validation_n": 265,
+      "test_n": 243,
+      "test_companies": 243
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "status": "evaluated",
+      "train_n": 700,
+      "validation_n": 243,
+      "test_n": 205,
+      "test_companies": 204
+    }
+  ],
+  "metrics": [
+    {
+      "task": "regression",
+      "target_year": 2023,
+      "n": 265,
+      "companies": 265,
+      "estimator": "model",
+      "metric": "log_r2",
+      "value": 0.7163263255455596
+    },
+    {
+      "task": "regression",
+      "target_year": 2023,
+      "n": 265,
+      "companies": 265,
+      "estimator": "model",
+      "metric": "usd_mae",
+      "value": 1268721.127066545
+    },
+    {
+      "task": "regression",
+      "target_year": 2023,
+      "n": 265,
+      "companies": 265,
+      "estimator": "baseline",
+      "metric": "log_r2",
+      "value": 0.6441304637801111
+    },
+    {
+      "task": "regression",
+      "target_year": 2023,
+      "n": 265,
+      "companies": 265,
+      "estimator": "baseline",
+      "metric": "usd_mae",
+      "value": 1093264.931924528
+    },
+    {
+      "task": "regression",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model",
+      "metric": "log_r2",
+      "value": 0.6488239919784096
+    },
+    {
+      "task": "regression",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model",
+      "metric": "usd_mae",
+      "value": 933371.101128314
+    },
+    {
+      "task": "regression",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "baseline",
+      "metric": "log_r2",
+      "value": 0.6066089894961778
+    },
+    {
+      "task": "regression",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "baseline",
+      "metric": "usd_mae",
+      "value": 897036.114074074
+    },
+    {
+      "task": "regression",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model",
+      "metric": "log_r2",
+      "value": 0.6272816604346392
+    },
+    {
+      "task": "regression",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model",
+      "metric": "usd_mae",
+      "value": 1085411.4415147002
+    },
+    {
+      "task": "regression",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "baseline",
+      "metric": "log_r2",
+      "value": 0.5399785491528717
+    },
+    {
+      "task": "regression",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "baseline",
+      "metric": "usd_mae",
+      "value": 805114.2736585364
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model",
+      "metric": "roc_auc",
+      "value": 0.7307692307692308
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model",
+      "metric": "brier",
+      "value": 0.08050809556581616
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "baseline",
+      "metric": "roc_auc",
+      "value": 0.5
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "baseline",
+      "metric": "brier",
+      "value": 0.08666630782806407
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "current_state_rule",
+      "metric": "roc_auc",
+      "value": 0.6433566433566434
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "current_state_rule",
+      "metric": "brier",
+      "value": 0.12757201646090535
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model_same_state_subset",
+      "metric": "roc_auc",
+      "value": 0.7307692307692308
+    },
+    {
+      "task": "classification",
+      "target_year": 2024,
+      "n": 243,
+      "companies": 243,
+      "estimator": "model_same_state_subset",
+      "metric": "brier",
+      "value": 0.08050809556581616
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model",
+      "metric": "roc_auc",
+      "value": 0.6181081081081081
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model",
+      "metric": "brier",
+      "value": 0.08356749819158779
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "baseline",
+      "metric": "roc_auc",
+      "value": 0.5
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "baseline",
+      "metric": "brier",
+      "value": 0.09009457441513194
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "current_state_rule",
+      "metric": "roc_auc",
+      "value": 0.6256756756756757
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "current_state_rule",
+      "metric": "brier",
+      "value": 0.11219512195121951
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model_same_state_subset",
+      "metric": "roc_auc",
+      "value": 0.6181081081081081
+    },
+    {
+      "task": "classification",
+      "target_year": 2025,
+      "n": 205,
+      "companies": 204,
+      "estimator": "model_same_state_subset",
+      "metric": "brier",
+      "value": 0.08356749819158779
+    }
+  ],
+  "summary": {
+    "regression": {
+      "folds": [
+        2023,
+        2024,
+        2025
+      ],
+      "model_log_r2_mean": 0.6641439926528695,
+      "model_usd_mae_mean": 1095834.556569853,
+      "baseline_log_r2_mean": 0.5969060008097201,
+      "baseline_usd_mae_mean": 931805.1065523796
+    },
+    "classification": {
+      "folds": [
+        2024,
+        2025
+      ],
+      "model_roc_auc_mean": 0.6744386694386695,
+      "model_brier_mean": 0.08203779687870197,
+      "baseline_roc_auc_mean": 0.5,
+      "baseline_brier_mean": 0.08838044112159801,
+      "current_state_rule_roc_auc_mean": 0.6345161595161596,
+      "current_state_rule_brier_mean": 0.11988356920606244
+    }
+  }
+}
