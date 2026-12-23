@@ -7,7 +7,7 @@
 启动 Docker Desktop，使用 Linux 容器。在仓库根目录执行：
 
 ```powershell
-docker compose up --build -d --wait
+docker compose up --build -d
 ```
 
 打开 [http://localhost:8501](http://localhost:8501)。镜像自带冻结的真实数据和模型，启动后直接显示页面。首次构建需要下载基础镜像与 Python 依赖；后续启动使用本地镜像。
