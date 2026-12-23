@@ -20,7 +20,7 @@ METRIC_LABELS = {
 }
 
 def money(value, prefix='$'):
-    if pd.isna(value) or not np.isfinite(value): return '暂缺'
+    if pd.isna(value) or not np.isfinite(value): return '—'
     sign='−' if value<0 else ''; value=abs(float(value))
     if value>=1e8: text=f'{value/1e8:,.2f}'.rstrip('0').rstrip('.')+'亿'
     elif value>=1e4: text=f'{value/1e4:,.1f}'.rstrip('0').rstrip('.')+'万'
@@ -28,7 +28,7 @@ def money(value, prefix='$'):
     return f'{sign}{prefix}{text}'
 
 def percent(value, signed=False):
-    if pd.isna(value) or not np.isfinite(value): return '暂缺'
+    if pd.isna(value) or not np.isfinite(value): return '—'
     return f'{value:+.1%}' if signed else f'{value:.1%}'
 
 def cross_section(frame, year=None):
@@ -72,7 +72,7 @@ def company_summary(row):
         if profit>0:parts.append(f'实现净利润 {money(profit)}')
         elif profit<0:parts.append(f'净亏损 {money(abs(profit))}')
         else:parts.append('净利润为零')
-    return '；'.join(parts)+'。' if parts else '这份年报的收入和利润资料暂缺。'
+    return '；'.join(parts)+'。' if parts else '该财年的营收和净利润字段为空。'
 
 
 def classification_counts(actual, probability, threshold):

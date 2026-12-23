@@ -15,7 +15,7 @@ st.markdown('''<style>
   [data-testid="stSidebar"] h1 {font-size:1.35rem!important}
   [data-testid="stMetric"] {padding:.2rem 0}
   [data-testid="stMetricValue"] {font-size:1.6rem;font-weight:550;font-variant-numeric:tabular-nums;color:#243852}
-  [data-testid="stCaptionContainer"] p {color:#627285!important;font-size:.8rem;line-height:1.5}
+  [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color:#52647A!important;font-size:.8rem;line-height:1.5;opacity:1}
   [data-testid="stHeader"] {background:rgba(255,255,255,.95)}
   [data-testid="stDecoration"],#MainMenu,[data-testid="stAppDeployButton"] {display:none!important}
   .st-key-company_metrics {margin:.8rem 0 1.4rem}
@@ -32,6 +32,7 @@ PAGES=['看企业','看模型效果']
 st.sidebar.title('VentureLens')
 st.sidebar.caption('从一家公司开始，读懂收入和赚亏。')
 page=st.sidebar.radio('浏览',PAGES,key='page',label_visibility='collapsed')
+st.sidebar.caption('2 个模型：多元线性回归、逻辑回归。')
 
 @st.cache_data
 def load_data(file_path,stamp):
@@ -45,7 +46,7 @@ if not path.exists():
     st.stop()
 panel=load_data(str(path),path.stat().st_mtime_ns)
 if panel.empty:
-    st.info('企业资料暂缺，请查看项目的数据处理记录。');st.stop()
+    st.info('企业数据文件为空，请重新生成分析数据。');st.stop()
 if page=='看企业':render_company(panel,DATA,ARTIFACTS)
 else:render_models(ARTIFACTS)
 st.write('')

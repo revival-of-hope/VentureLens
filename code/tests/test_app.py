@@ -26,23 +26,23 @@ def test_two_pages_start_with_one_chart_and_no_raw_tables(page):
 def test_default_is_one_company_with_four_metrics_and_estimate_on_request():
     app=open_app()
     assert [m.label for m in app.metric]==['年营收','净利润','营收同比','总资产']
-    assert not any('估计依据' in c.value for c in app.caption)
+    assert not any('预测依据' in c.value for c in app.caption)
     app.button(key='show_estimate').click().run()
     assert not app.exception
-    assert any('估计依据' in c.value for c in app.caption)
+    assert any('预测依据' in c.value for c in app.caption)
     assert len(app.get('plotly_chart'))==1
 
 
 def test_estimate_keeps_selected_period_and_resets_after_change():
     app=open_app();app.selectbox(key='company_period').set_value('2020-12-31').run()
     app.button(key='show_estimate').click().run()
-    captions=[c.value for c in app.caption if '估计依据' in c.value]
+    captions=[c.value for c in app.caption if '预测依据' in c.value]
     assert not app.exception and len(captions)==1 and '2020-12-31' in captions[0]
     app.selectbox(key='company_period').set_value('2021-12-31').run()
-    assert not any('估计依据' in c.value for c in app.caption)
+    assert not any('预测依据' in c.value for c in app.caption)
     assert len(app.metric)==4
     app.selectbox(key='company_period').set_value('2020-12-31').run()
-    assert not any('估计依据' in c.value for c in app.caption)
+    assert not any('预测依据' in c.value for c in app.caption)
 
 
 def test_company_change_does_not_retain_another_company_estimate():
@@ -64,12 +64,12 @@ def test_blocked_model_shows_preparation_status(monkeypatch,tmp_path):
     write_json(tmp_path/'model_card.json',blocked_model_card())
     monkeypatch.setattr('venturelens.config.ARTIFACTS',tmp_path)
     app=open_app();app.sidebar.radio[0].set_value('看模型效果').run()
-    assert not app.exception and any('准备中' in x.value for x in app.info)
+    assert not app.exception and any('模型训练结果为空' in x.value for x in app.info)
 
 
 def test_customer_facing_copy_has_no_defensive_contrasts():
-    phrases=['不等于','不改变','不代表','不构成','不是','不会','不将','不把','不能','不提供','不得']
-    for path in [ROOT/'code'/'app.py',ROOT/'code'/'venturelens'/'views.py',ROOT/'code'/'venturelens'/'visuals.py']:
+    phrases=['不等于','不改变','不代表','不构成','不是','不会','不将','不把','不能','不提供','不得','暂时','暂缺','暂无','可能','或许','也许','仅供','参考性','不确定','准备中','待补充']
+    for path in [ROOT/'code'/'app.py',ROOT/'code'/'venturelens'/'views.py',ROOT/'code'/'venturelens'/'visuals.py',ROOT/'code'/'venturelens'/'presentation.py']:
         assert not any(phrase in path.read_text(encoding='utf-8') for phrase in phrases),path.name
 
 
@@ -94,7 +94,7 @@ def test_missing_test_predictions_has_a_status(monkeypatch,tmp_path):
     (tmp_path/'regression_predictions.csv').unlink()
     monkeypatch.setattr('venturelens.config.ARTIFACTS',tmp_path)
     app=open_app();app.sidebar.radio[0].set_value('看模型效果').run()
-    assert not app.exception and any('测试记录暂缺' in c.value for c in app.info)
+    assert not app.exception and any('没有测试记录' in c.value for c in app.info)
 
 
 def test_missing_frozen_threshold_does_not_substitute_another_threshold(monkeypatch,tmp_path):
@@ -104,7 +104,7 @@ def test_missing_frozen_threshold_does_not_substitute_another_threshold(monkeypa
     monkeypatch.setattr('venturelens.config.ARTIFACTS',tmp_path)
     app=open_app();app.sidebar.radio[0].set_value('看模型效果').run()
     app.radio(key='model_task').set_value('盈利判断').run()
-    assert not app.exception and any('判断分界资料暂缺' in c.value for c in app.info)
+    assert not app.exception and any('分类阈值缺失' in c.value for c in app.info)
     assert len(app.get('plotly_chart'))==0
 
 
@@ -114,7 +114,7 @@ def test_missing_observation_file_has_a_status(monkeypatch,tmp_path):
     shutil.copyfile(ROOT/'data/processed/company_year.csv',tmp_path/'processed/company_year.csv')
     monkeypatch.setattr('venturelens.config.DATA',tmp_path)
     app=open_app();app.button(key='show_estimate').click().run()
-    assert not app.exception and any('后续观察期资料暂缺' in c.value for c in app.info)
+    assert not app.exception and any('后续财年数据文件缺失' in c.value for c in app.info)
 
 
 def test_retrospective_mode_uses_history_wording(monkeypatch,tmp_path):
@@ -122,7 +122,22 @@ def test_retrospective_mode_uses_history_wording(monkeypatch,tmp_path):
     model_view_artifacts(tmp_path,mode='retrospective')
     monkeypatch.setattr('venturelens.config.ARTIFACTS',tmp_path)
     app=open_app()
-    assert app.button(key='show_estimate').label=='查看本期历史估计'
+    assert app.button(key='show_estimate').label=='查看本期历史拟合'
+    assert any('拟合本期营收' in item.value for item in app.caption)
+    assert not any('下一财年' in item.value for item in app.caption)
     app.sidebar.radio[0].set_value('看模型效果').run()
     assert not app.exception and any('历史关联分析' in c.value for c in app.info)
     assert not any('下一财年' in c.value for c in app.markdown)
+
+
+@pytest.mark.parametrize('choice',['营收预测','盈利判断'])
+def test_model_details_open_only_after_request(choice):
+    app=open_app();app.sidebar.radio[0].set_value('看模型效果').run()
+    app.radio(key='model_task').set_value(choice).run()
+    assert not app.exception and len(app.tabs)==0
+    assert not any('滚动时间验证'==item.value for item in app.markdown)
+    app.toggle(key='show_model_details').set_value(True).run()
+    assert not app.exception,[str(e) for e in app.exception]
+    assert [item.label for item in app.tabs]==['模型解读','优化对照','跨年验证']
+    app.toggle(key='show_model_details').set_value(False).run()
+    assert not app.exception and len(app.tabs)==0

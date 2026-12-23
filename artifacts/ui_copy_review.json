@@ -1,0 +1,55 @@
+{
+  "review_date": "2026-12-23",
+  "baseline_commit": "30d4562facf9791d34c8867da6ae11b555c9874f",
+  "model_count": 2,
+  "models": {
+    "regression": "多元线性回归",
+    "classification": "逻辑回归"
+  },
+  "features": [
+    "log_revenue",
+    "log_assets",
+    "profitable_t"
+  ],
+  "changes": [
+    "主界面使用实际数据、模型预测、盈利概率标签",
+    "删除防御式措辞与模糊时间状态",
+    "空值使用破折号，空记录说明具体状态",
+    "详细分析按需展开，分为模型解读、优化对照、跨年验证",
+    "删去侧栏重复导读并提高辅助文字对比度"
+  ],
+  "ui_phrase_scan": {
+    "code/app.py": [],
+    "code/venturelens/views.py": [],
+    "code/venturelens/presentation.py": [],
+    "code/venturelens/visuals.py": []
+  },
+  "tests": {
+    "total": 53,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 18.78,
+    "warnings": 14,
+    "junit": "tmp/ui_copy_tests.xml"
+  },
+  "container_source_matches": true,
+  "source_sha256": {
+    "code/app.py": "b82f1c3b46722cbb3c0ba78a484dfa1aa42066765a63b76327eb78a510883e97",
+    "code/venturelens/views.py": "be996e883810b697f1400d5edff7e45847de9869c7526e2fee0489139b1e3838",
+    "code/venturelens/presentation.py": "f914f471150c154aff2e15de263cdd2ec03b0cbf8b3b0424eb5e235c9479bd19",
+    "code/venturelens/visuals.py": "00869070f2d3a5e170787ff8651c1073f6b413d803da296f97e675af627ed236"
+  },
+  "health_http_status": 200,
+  "data_and_numeric_model_changes": [],
+  "browser_checks": [
+    "企业实际指标和趋势",
+    "GoSun 2025输入对应的营收预测与盈利概率",
+    "多元线性回归主测试页面",
+    "逻辑回归分类计数",
+    "详细分析开关及3个内容标签"
+  ],
+  "screenshots": [
+    "artifacts/ui_copy_review/venturelens-company-updated.jpg",
+    "artifacts/ui_copy_review/venturelens-models-updated.jpg"
+  ]
+}

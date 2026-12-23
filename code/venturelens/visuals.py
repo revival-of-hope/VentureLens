@@ -36,7 +36,7 @@ def profit_share(frame):
                     textinfo='none',hovertemplate='%{label}：%{value} 家 · %{percent}<extra></extra>',showlegend=False)
         fig.add_annotation(text=f'<b>{yes/len(s):.1%}</b>',x=.5,y=.53,showarrow=False,font=dict(size=32,color=INK))
         fig.add_annotation(text=f'{yes:,} 家实现盈利',x=.5,y=.36,showarrow=False,font=dict(size=13,color=INK))
-    else:fig.add_annotation(text='净利润数据暂缺',showarrow=False)
+    else:fig.add_annotation(text='净利润字段为空',showarrow=False)
     return finish(fig,320)
 
 def landscape(frame,kind,full=False):
@@ -64,7 +64,7 @@ def trend_chart(trend,kind='营收中位数'):
         fig.add_scatter(x=trend.fiscal_year,y=trend.p25,fill='tonexty',fillcolor='rgba(55,105,173,.12)',line=dict(width=0),name='中间50%企业',hoverinfo='skip')
         fig.add_scatter(x=trend.fiscal_year,y=trend.revenue_median,mode='lines+markers',name='营收中位数',line=dict(color=BLUE,width=2.5),
             customdata=np.column_stack([trend.companies,trend.valid_n,1-trend.valid_n/trend.companies]),
-            hovertemplate='%{x}年<br>营收中位数 $%{y:,.0f}<br>覆盖 %{customdata[0]} 家，营收有效 %{customdata[1]} 家<br>暂缺 %{customdata[2]:.1%}<extra></extra>')
+            hovertemplate='%{x}年<br>营收中位数 $%{y:,.0f}<br>覆盖 %{customdata[0]} 家，营收有效 %{customdata[1]} 家<br>缺失率 %{customdata[2]:.1%}<extra></extra>')
         fig.update_yaxes(title='年营收 · USD',tickformat='~s')
     else:
         fig.add_scatter(x=trend.fiscal_year,y=trend.profitable_share,mode='lines+markers',line=dict(color=TEAL,width=2.5),
@@ -110,7 +110,7 @@ def peer_positions(peers):
     return finish(fig,310)
 
 def forecast_revenue(baseline,estimate,observed=None,retrospective=False):
-    labels=['上期营收','本期历史估计'] if retrospective else ['本期营收','模型估计']
+    labels=['上期营收','本期历史拟合'] if retrospective else ['本期营收','模型预测']
     values=[baseline,estimate];colors=[GRAY,BLUE]
     if observed is not None and pd.notna(observed):labels.append('本期实际' if retrospective else '后续实际');values.append(observed);colors.append(TEAL)
     fig=go.Figure(go.Bar(y=labels,x=values,orientation='h',marker_color=colors,text=[money(v) for v in values],textposition='outside',cliponaxis=False,hovertemplate='%{y}<br>$%{x:,.0f}<extra></extra>'))
@@ -139,7 +139,7 @@ def regression_curve(parameters):
     required={'log_revenue','log_assets','profitable_t'}
     fig=go.Figure()
     if not required.issubset(set(features)) or len(coef)!=len(features)+1 or not ranges:
-        fig.add_annotation(text='预测曲线资料暂缺',showarrow=False)
+        fig.add_annotation(text='预测曲线缺少模型参数',showarrow=False)
         return finish(fig,320)
     index={name:i+1 for i,name in enumerate(features)}
     high=float(ranges['log_revenue'][1])
@@ -153,25 +153,25 @@ def regression_curve(parameters):
         current=np.expm1(grid)
         fig.add_scatter(x=grid,y=np.log1p(pred),mode='lines',name=label,line=dict(color=color,width=2.5),
                         customdata=np.column_stack([current,pred]),
-                        hovertemplate='本期营收 $%{customdata[0]:,.0f}<br>估计营收 $%{customdata[1]:,.0f}<extra>'+label+'</extra>')
+                        hovertemplate='本期营收 $%{customdata[0]:,.0f}<br>预测营收 $%{customdata[1]:,.0f}<extra>'+label+'</extra>')
     ticks=[0,np.log1p(1e3),np.log1p(1e5),np.log1p(1e7)]
     fig.update_xaxes(title='本期营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
-    fig.update_yaxes(title='后续年度估计营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
+    fig.update_yaxes(title='后续年度预测营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
     return finish(fig,360).update_layout(margin=dict(t=50),legend=dict(y=1.18))
 
 
 def predicted_actual(frame):
     fig=go.Figure(go.Scatter(x=np.log1p(frame.revenue_target),y=np.log1p(frame.predicted_usd),mode='markers',marker=dict(color=BLUE,opacity=.55,size=6),
-        customdata=np.column_stack([frame.revenue_target,frame.predicted_usd,frame.cik]),hovertemplate='实际 $%{customdata[0]:,.0f}<br>估计 $%{customdata[1]:,.0f}<br>CIK %{customdata[2]}<extra></extra>'))
+        customdata=np.column_stack([frame.revenue_target,frame.predicted_usd,frame.cik]),hovertemplate='实际 $%{customdata[0]:,.0f}<br>预测 $%{customdata[1]:,.0f}<br>CIK %{customdata[2]}<extra></extra>'))
     maximum=max(float(np.log1p(frame.revenue_target).max()),float(frame.model_prediction.max()))
     fig.add_shape(type='line',x0=0,y0=0,x1=maximum,y1=maximum,line=dict(color=GRAY,dash='dot'));ticks=[0,np.log1p(1e3),np.log1p(1e5),np.log1p(1e7)]
-    fig.update_xaxes(title='实际营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万']);fig.update_yaxes(title='估计营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
-    fig.update_layout(title=dict(text='测试集拟合：实际营收 vs 模型估计',font=dict(size=14)))
+    fig.update_xaxes(title='实际营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万']);fig.update_yaxes(title='预测营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
+    fig.update_layout(title=dict(text='测试集拟合：实际营收 vs 模型预测',font=dict(size=14)))
     return finish(fig,360).update_layout(margin=dict(t=45))
 
 def curve_chart(curves,kind):
     if curves.empty or not {'curve','x','y'}.issubset(curves.columns):
-        fig=go.Figure();fig.add_annotation(text='曲线资料待补充',showarrow=False)
+        fig=go.Figure();fig.add_annotation(text='曲线数据为空',showarrow=False)
         return finish(fig,300)
     d=curves[curves.curve==kind];fig=go.Figure(go.Scatter(x=d.x,y=d.y,mode='lines+markers' if kind=='校准' else 'lines',line=dict(color=BLUE,width=2.5),marker=dict(size=7),showlegend=False,hovertemplate='横轴 %{x:.1%}<br>纵轴 %{y:.1%}<extra></extra>'))
     if kind in ['校准','ROC']:fig.add_shape(type='line',x0=0,y0=0,x1=1,y1=1,line=dict(color=GRAY,dash='dot'))
@@ -188,7 +188,7 @@ def coefficients_chart(coefficients,task,retrospective=False):
     d=coefficients[(coefficients.task==task)&coefficients.feature.ne('intercept')].copy().iloc[::-1]
     d=d[d.inference_reliable.astype(str).str.lower().eq('true')]
     if d.empty:
-        fig=go.Figure();fig.add_annotation(text='参数区间暂缺',showarrow=False)
+        fig=go.Figure();fig.add_annotation(text='系数区间数据为空',showarrow=False)
         return finish(fig,220)
     value,lower,upper,center=('odds_ratio','or_lower','or_upper',1) if task=='classification' else ('coefficient','ci_lower','ci_upper',0)
     labels={**FEATURE_LABELS}
@@ -199,7 +199,7 @@ def coefficients_chart(coefficients,task,retrospective=False):
 
 def quality_coverage(frame):
     fields=['revenue_usd','net_margin','roa','cash_asset_ratio','debt_asset_ratio'];valid=[int(frame[k].notna().sum()) for k in fields];missing=[len(frame)-n for n in valid];labels=[METRIC_LABELS[k] for k in fields];fig=go.Figure()
-    for name,values,color in [('可用',valid,BLUE),('暂缺',missing,PALE)]:fig.add_bar(y=labels,x=values,name=name,orientation='h',marker_color=color,hovertemplate='%{y}：%{x} 家<extra>'+name+'</extra>')
+    for name,values,color in [('可用',valid,BLUE),('缺失',missing,PALE)]:fig.add_bar(y=labels,x=values,name=name,orientation='h',marker_color=color,hovertemplate='%{y}：%{x} 家<extra>'+name+'</extra>')
     fig.update_layout(barmode='stack');fig.update_yaxes(autorange='reversed',showgrid=False);fig.update_xaxes(title='企业数')
     return finish(fig,250)
 

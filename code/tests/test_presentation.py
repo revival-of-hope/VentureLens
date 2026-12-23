@@ -7,7 +7,7 @@ from fixtures.builders import interface_panel
 def test_zero_revenue_excluded_from_log_histogram_and_count_preserved():
     d=interface_panel();fig=visuals.revenue_distribution(d)
     assert sum(fig.data[0].y)==int(d.revenue_usd.gt(0).sum())
-    assert money(0)=='$0' and money(float('nan'))=='暂缺'
+    assert money(0)=='$0' and money(float('nan'))=='—'
 
 def test_profit_donut_uses_only_available_net_income():
     d=interface_panel();fig=visuals.profit_share(d)
@@ -35,12 +35,12 @@ def test_annual_cross_section_one_per_company_year():
 def test_history_estimate_chart_has_same_report_labels():
     d=interface_panel().iloc[0]
     fig=visuals.forecast_revenue(d.revenue_prior,d.revenue_recent,d.revenue_recent,retrospective=True)
-    assert list(fig.data[0].y)==['上期营收','本期历史估计','本期实际']
+    assert list(fig.data[0].y)==['上期营收','本期历史拟合','本期实际']
 
 def test_missing_curve_is_a_visible_status():
     from pandas import DataFrame
     fig=visuals.curve_chart(DataFrame(),'ROC')
-    assert fig.layout.annotations[0].text=='曲线资料待补充'
+    assert fig.layout.annotations[0].text=='曲线数据为空'
 
 
 def test_summary_handles_loss_zero_revenue_and_missing_profit():
@@ -49,7 +49,7 @@ def test_summary_handles_loss_zero_revenue_and_missing_profit():
     assert '净亏损' in company_summary(d.iloc[0])
     assert '营收为零' in company_summary(d.iloc[1])
     assert '有了收入' in company_summary(d.iloc[2])
-    assert '净利润' not in company_summary(d.iloc[3])
+    assert company_summary(d.iloc[3])=='该财年的营收和净利润字段为空。'
 
 
 def test_plain_classification_counts_expose_missed_and_false_positives():
