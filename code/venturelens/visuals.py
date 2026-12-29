@@ -42,11 +42,11 @@ def profit_share(frame):
 def landscape(frame,kind,full=False):
     fields={'增长与盈利':('revenue_growth','net_margin'),'财务结构':('cash_asset_ratio','debt_asset_ratio'),'经营效率':('asset_turnover','roa')}
     x,y=fields[kind]; d=frame.dropna(subset=[x,y]).copy();sizes=np.log1p(d.assets_recent.clip(lower=0).fillna(0))+5
-    hover='%{customdata[0]}<br>CIK %{customdata[1]}<br>'+METRIC_LABELS[x]+': %{x:.1%}<br>'+METRIC_LABELS[y]+': %{y:.1%}<extra></extra>'
+    hover='%{customdata[0]}<br>CIK %{customdata[1]} · %{customdata[2]} 财年<br>'+METRIC_LABELS[x]+': %{x:.1%}<br>'+METRIC_LABELS[y]+': %{y:.1%}<extra></extra>'
     if x=='asset_turnover':hover='%{customdata[0]}<br>资产周转 %{x:.2f} 倍<br>资产回报 %{y:.1%}<extra></extra>'
     fig=go.Figure(go.Scatter(x=d[x],y=d[y],mode='markers',
         marker=dict(size=sizes/sizes.max()*15+4 if len(d) else [],color=BLUE,opacity=.65,line=dict(width=.5,color='white')),
-        customdata=np.column_stack([d.name,d.cik]) if len(d) else [],hovertemplate=hover))
+        customdata=d[['name','cik','fiscal_year']].values.tolist() if len(d) else [],hovertemplate=hover))
     fig.update_xaxes(title=METRIC_LABELS[x]+(' · 倍' if x=='asset_turnover' else ''),tickformat='.0%' if x!='asset_turnover' else '.1f')
     fig.update_yaxes(title=METRIC_LABELS[y],tickformat='.0%')
     if kind=='增长与盈利':
@@ -166,6 +166,7 @@ def predicted_actual(frame):
     maximum=max(float(np.log1p(frame.revenue_target).max()),float(frame.model_prediction.max()))
     fig.add_shape(type='line',x0=0,y0=0,x1=maximum,y1=maximum,line=dict(color=GRAY,dash='dot'));ticks=[0,np.log1p(1e3),np.log1p(1e5),np.log1p(1e7)]
     fig.update_xaxes(title='实际营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万']);fig.update_yaxes(title='预测营收 · USD',tickvals=ticks,ticktext=['0','1千','10万','1千万'])
+    fig.update_yaxes(scaleanchor='x',scaleratio=1)
     fig.update_layout(title=dict(text='测试集拟合：实际营收 vs 模型预测',font=dict(size=14)))
     return finish(fig,360).update_layout(margin=dict(t=45))
 
@@ -180,7 +181,7 @@ def curve_chart(curves,kind):
     return finish(fig,300)
 
 def confusion_chart(matrix):
-    fig=go.Figure(go.Heatmap(z=matrix,x=['预测亏损或持平','预测盈利'],y=['实际亏损或持平','实际盈利'],text=matrix,texttemplate='%{text} 家',colorscale=[[0,'#F0F4F9'],[1,BLUE]],showscale=False,hovertemplate='%{y}<br>%{x}<br>%{z} 家<extra></extra>'))
+    fig=go.Figure(go.Heatmap(z=matrix,x=['预测亏损或持平','预测盈利'],y=['实际亏损或持平','实际盈利'],text=matrix,texttemplate='%{text} 条',colorscale=[[0,'#F0F4F9'],[1,BLUE]],showscale=False,hovertemplate='%{y}<br>%{x}<br>%{z} 条<extra></extra>'))
     fig.update_yaxes(autorange='reversed',showgrid=False)
     return finish(fig,260)
 

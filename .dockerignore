@@ -4,6 +4,7 @@
 .codex
 .aws
 .venv
+.venv-linux
 .cache
 tmp
 .pytest_cache
@@ -29,4 +30,5 @@ ppt-design-skill
 remotion-best-practices
 ppt_tasks
 deliverables
+video_assets
 code/delivery

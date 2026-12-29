@@ -22,7 +22,7 @@ def cohort_groups(d):
                               ['零营收','(0,10万]','(10万,100万]','>100万'],default='未知')
     return x
 
-def compare_company(panel,target):
+def peer_pool(panel,target):
     x=cohort_groups(panel)
     t=cohort_groups(pd.DataFrame([target])).iloc[0]
     pool=x[(x.fiscal_year==t.fiscal_year)&(x.cik!=t.cik)].sort_values('period_end').drop_duplicates('cik',keep='last')
@@ -30,8 +30,13 @@ def compare_company(panel,target):
     rule='同财年、同年龄组、同上期营收组'
     if peers.cik.nunique()<30: peers=pool[pool.age_group==t.age_group];rule='同财年、同年龄组（放宽规模）'
     if peers.cik.nunique()<30: peers=pool;rule='同财年（放宽规模及年龄）'
+    return peers, rule
+
+def compare_company(panel,target):
+    peers,rule=peer_pool(panel,target)
+    t=target
     rows=[]
-    for field in ['revenue_usd','revenue_growth','net_margin','roa','cash_asset_ratio','debt_asset_ratio','asset_turnover']:
+    for field in ['revenue_usd','net_income_recent','assets_recent','revenue_growth','net_margin','gross_margin','roa','cash_asset_ratio','debt_asset_ratio','cash_short_debt_cover','asset_turnover']:
         s=peers[field].dropna(); value=t[field]
         rows.append({'metric':field,'company_value':value,'peer_median':s.median(),'peer_p25':s.quantile(.25),'peer_p75':s.quantile(.75),
                      'valid_n':len(s),'percentile':float(((s<value).sum()+.5*(s==value).sum())/len(s)*100) if len(s)>=30 and pd.notna(value) else np.nan,

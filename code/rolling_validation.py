@@ -1,130 +1,89 @@
-"""Expanding-window rolling-origin validation; the frozen main model is not changed."""
+"""Extra rolling origins. The main split and saved parameters are read-only."""
 import json
-from pathlib import Path
 import numpy as np
 import pandas as pd
-from venturelens.config import DATA, ARTIFACTS, DOCS
+from venturelens.config import DATA, ARTIFACTS, DOCS, FREEZE_DATE
 from venturelens.models import fit_task
-from venturelens.storage import progress, write_csv, write_json
+from venturelens.panel import CORE, task_gate
+from venturelens.storage import read_csv, write_csv, write_json
 
-FEATURES = ['log_revenue', 'log_assets', 'profitable_t']
-FOLD_YEARS = [2022, 2023, 2024, 2025]
-KEY_METRICS = {
-    'regression': ['log_r2', 'usd_mae'],
-    'classification': ['roc_auc', 'brier'],
-}
+FOLD_YEARS = range(2022, 2026)
+KEY_METRICS = {'regression': ['log_r2', 'usd_mae'],
+               'classification': ['roc_auc', 'brier']}
+DESIGN = ('测试窗取基线年报披露自然年 y。验证窗从 y−2 年元旦起至测试前，'
+          '训练使用更早披露。训练和验证的标签必须分别严格早于验证和测试起点，'
+          '同日也剔除。只评价冻结日前已观察的前瞻配对。')
 
 
 def fold_samples(samples, year):
-    fold = samples.copy()
-    fold['split'] = np.select(
-        [fold['label_year'] <= year - 2, fold['label_year'] == year - 1,
-         fold['label_year'] == year],
-        ['train', 'validation', 'test'],
-        default='purged',
-    )
-    return fold
+    """Keep purged observations auditable but exclude them from all gates."""
+    start, end = pd.Timestamp(year, 1, 1), pd.Timestamp(year+1, 1, 1)
+    val = pd.Timestamp(year-2, 1, 1)
+    d = samples.copy()
+    f = d['filing_date'] = pd.to_datetime(d.filing_date)
+    t = d['label_date'] = pd.to_datetime(d.label_date)
+    if not d['mode'].eq('forward').all() or not ((t > f) & (t <= pd.Timestamp(FREEZE_DATE))).all():
+        raise ValueError('需要冻结日内的有效前瞻标签')
+    d['split'] = np.select([f >= end, f >= start, (f >= val) & (t < start), t < val],
+                           ['future', 'test', 'validation', 'train'], default='purged')
+    return d
 
 
-def test_rows(metrics, task):
-    return [m for m in metrics if m['split'] == 'test' and m['metric'] in KEY_METRICS[task]]
-
-
-def summarize(records, task):
-    keys = KEY_METRICS[task]
-    evaluated = [f for f in records['folds'] if f['task'] == task and f['status'] == 'evaluated']
-    summary = {'folds': [f['target_year'] for f in evaluated]}
-    for estimator in ('model', 'baseline', 'current_state_rule'):
-        for metric in keys:
-            values = [r['value'] for r in records['metrics']
-                      if r['task'] == task and r['estimator'] == estimator and r['metric'] == metric]
-            if values:
-                summary[f'{estimator}_{metric}_mean'] = float(np.mean(values))
-    return summary
+def evaluate(samples):
+    records = {'design': DESIGN, 'features': CORE, 'folds': [], 'metrics': []}
+    for year in FOLD_YEARS:
+        d = fold_samples(samples, year)
+        active = d[d.split.isin(['train', 'validation', 'test'])]
+        for task, metrics in KEY_METRICS.items():
+            gate, valid = task_gate(active, task, CORE)
+            train = valid[valid.split == 'train']
+            reasons = gate['reasons']
+            if len(train) and np.linalg.matrix_rank(np.c_[np.ones(len(train)), train[CORE]]) < len(CORE)+1:
+                reasons.append('训练设计矩阵秩不足')
+            fold = dict(task=task, baseline_year=year, validation_start=f'{year-2}-01-01',
+                        test_start=f'{year}-01-01', purged=int(d.split.eq('purged').sum()),
+                        future=int(d.split.eq('future').sum()), classes=gate['classes'],
+                        companies=gate['companies'], status='insufficient', reason='、'.join(reasons))
+            for part in ('train', 'validation', 'test'):
+                sub = valid[valid.split == part]
+                fold[part+'_n'] = len(sub)
+                fold[part+'_label_max'] = sub.label_date.max().date().isoformat() if len(sub) else None
+            records['folds'].append(fold)
+            if reasons:
+                continue
+            try:
+                rows, _, diagnostics, _ = fit_task(active, task, CORE, save=False)
+            except (ValueError, np.linalg.LinAlgError) as exc:
+                fold.update(status='failed', reason=str(exc))
+                continue
+            fold.update(status='evaluated', ranges=diagnostics['split_ranges'],
+                        preprocessing=diagnostics['preprocessing'], threshold=diagnostics.get('threshold'))
+            for row in rows:
+                if (row['split'] == 'test' and row['metric'] in metrics
+                        and row['estimator'] in ('model', 'baseline', 'current_state_rule')):
+                    records['metrics'].append({'baseline_year': year, **{k:row[k] for k in
+                        ['task', 'estimator', 'metric', 'value', 'n', 'companies']}})
+    return records
 
 
 def main():
-    samples = pd.read_csv(DATA / 'processed' / 'model_samples.csv')
-    samples['label_date'] = pd.to_datetime(samples['label_date'])
-    samples['label_year'] = samples['label_date'].dt.year
-    records = {'design': 'expanding window by target label year: train <= y-2, validation y-1, test y',
-               'features': FEATURES, 'folds': [], 'metrics': []}
-
-    for task in ['regression', 'classification']:
-        for year in FOLD_YEARS:
-            fold = fold_samples(samples, year)
-            try:
-                metrics, coefficients, diagnostics, ci = fit_task(fold, task, FEATURES, save=False)
-            except Exception as exc:
-                records['folds'].append({'task': task, 'target_year': year, 'status': 'failed',
-                                         'reason': str(exc)})
-                continue
-            rows = test_rows(metrics, task)
-            n = int(rows[0]['n']); companies = int(rows[0]['companies'])
-            ranges = diagnostics.get('split_ranges', {})
-            records['folds'].append({'task': task, 'target_year': year, 'status': 'evaluated',
-                                     'train_n': int(ranges.get('train', {}).get('n', 0)),
-                                     'validation_n': int(ranges.get('validation', {}).get('n', 0)),
-                                     'test_n': n, 'test_companies': companies})
-            for row in rows:
-                records['metrics'].append({'task': task, 'target_year': year, 'n': int(row['n']),
-                                           'companies': int(row['companies']),
-                                           'estimator': row['estimator'], 'metric': row['metric'],
-                                           'value': float(row['value'])})
-
-    records['summary'] = {'regression': summarize(records, 'regression'),
-                          'classification': summarize(records, 'classification')}
-    write_json(ARTIFACTS / 'rolling_validation.json', records)
-    write_csv(ARTIFACTS / 'rolling_validation.csv', pd.DataFrame(records['metrics']))
-
-    lines = ['# 滚动时间验证', '',
-             '按目标披露年份做扩展窗口：训练集使用 y-2 及更早，验证集使用 y-1，测试集使用 y。',
-             '每个折重新拟合模型；不修改冻结的主模型产物。', '',
-             '| 任务 | 目标年 | 训练 | 验证 | 测试 | 状态 |',
-             '| --- | ---: | ---: | ---: | ---: | --- |']
-    for f in records['folds']:
-        lines.append(f"| {f['task']} | {f['target_year']} | {f.get('train_n','-')} | "
-                     f"{f.get('validation_n','-')} | {f.get('test_n','-')} | "
-                     f"{f['status'] + ('：' + f['reason'] if f.get('reason') else '')} |")
-    def metric_value(task, year, estimator, metric):
-        hit = [r['value'] for r in records['metrics'] if r['task'] == task and
-               r['target_year'] == year and r['estimator'] == estimator and r['metric'] == metric]
-        return hit[0] if hit else None
-
-    lines += ['', '## 关键测试结果', '', '### 回归', '',
-              '| 目标年 | log R² 模型 | log R² 基准 | USD MAE 模型 | USD MAE 基准 |',
-              '| ---: | ---: | ---: | ---: | ---: |']
-    for year in records['summary']['regression']['folds']:
-        lines.append(f"| {year} | {metric_value('regression', year, 'model', 'log_r2'):.4f} | "
-                     f"{metric_value('regression', year, 'baseline', 'log_r2'):.4f} | "
-                     f"{metric_value('regression', year, 'model', 'usd_mae'):,.0f} | "
-                     f"{metric_value('regression', year, 'baseline', 'usd_mae'):,.0f} |")
-    lines += ['', '### 分类', '',
-              '| 目标年 | AUC 模型 | AUC 常数 | AUC 规则 | Brier 模型 | Brier 常数 | Brier 规则 |',
-              '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
-    for year in records['summary']['classification']['folds']:
-        lines.append(f"| {year} | {metric_value('classification', year, 'model', 'roc_auc'):.4f} | "
-                     f"{metric_value('classification', year, 'baseline', 'roc_auc'):.4f} | "
-                     f"{metric_value('classification', year, 'current_state_rule', 'roc_auc'):.4f} | "
-                     f"{metric_value('classification', year, 'model', 'brier'):.4f} | "
-                     f"{metric_value('classification', year, 'baseline', 'brier'):.4f} | "
-                     f"{metric_value('classification', year, 'current_state_rule', 'brier'):.4f} |")
-    lines += ['', '## 汇总均值', '',
-              '| 任务 | 指标 | 模型均值 | 对比均值 |',
-              '| --- | --- | ---: | ---: |',
-              f"| 回归 | log R² | {records['summary']['regression']['model_log_r2_mean']:.4f} | "
-              f"{records['summary']['regression']['baseline_log_r2_mean']:.4f} |",
-              f"| 回归 | USD MAE | {records['summary']['regression']['model_usd_mae_mean']:,.0f} | "
-              f"{records['summary']['regression']['baseline_usd_mae_mean']:,.0f} |",
-              f"| 分类 | AUC | {records['summary']['classification']['model_roc_auc_mean']:.4f} | "
-              f"{records['summary']['classification']['current_state_rule_roc_auc_mean']:.4f} |",
-              f"| 分类 | Brier | {records['summary']['classification']['model_brier_mean']:.4f} | "
-              f"{records['summary']['classification']['current_state_rule_brier_mean']:.4f} |",
-              '', '注：分类汇总的对比均值取“沿用本期盈利状态”规则；回归对比为“沿用本期营收”。']
-    docs_path = DOCS / 'rolling_validation.md'
-    docs_path.write_text('\n'.join(lines), encoding='utf-8')
-    progress('滚动时间验证', f'目标年 {FOLD_YEARS}；已生成 artifacts/rolling_validation.csv/json 与 docs/rolling_validation.md。')
-    print(json.dumps(records['summary'], ensure_ascii=False, indent=2))
+    result = evaluate(read_csv(DATA/'processed'/'model_samples.csv'))
+    write_json(ARTIFACTS/'rolling_validation.json', result)
+    columns = ['baseline_year', 'task', 'estimator', 'metric', 'value', 'n', 'companies']
+    write_csv(ARTIFACTS/'rolling_validation.csv', pd.DataFrame(result['metrics'], columns=columns))
+    lines = ['# 滚动时间验证', '', DESIGN, '',
+             '各折重新拟合标准化参数和模型，分类仅用当折验证集选 C 和阈值。'
+             '剔除数按时间规则计算，训练、验证和测试数为任务完整案例。'
+             '早期小样本窗口仍列出，未计算分数。与主测试有重叠，不作为独立外部验证。', '',
+             '|任务|基线年|训练|验证|测试|时间剔除|状态或原因|', '|---|---:|---:|---:|---:|---:|---|']
+    for f in result['folds']:
+        lines.append('|{task}|{baseline_year}|{train_n}|{validation_n}|{test_n}|{purged}|'.format(**f)
+                     + (f['reason'] or '通过') + '|')
+    lines += ['', '## 留出窗口表现', '', '|基线年|任务|方法|指标|值|', '|---|---|---|---|---:|']
+    lines.extend('|{baseline_year}|{task}|{estimator}|{metric}|{value:,.5f}|'.format(**m)
+                 for m in result['metrics'])
+    (DOCS/'rolling_validation.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    print(json.dumps([(f['baseline_year'],f['task'],f['status']) for f in result['folds']]))
 
 
 if __name__ == '__main__':

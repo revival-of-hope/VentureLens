@@ -31,7 +31,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 COPY --from=dependencies /opt/venv /opt/venv
 COPY pyproject.toml uv.lock .python-version ./
 COPY LICENSE ./
-COPY code/app.py code/venturelens_cli.py ./code/
+COPY code/app.py code/venturelens_cli.py code/rolling_validation.py ./code/
 COPY code/venturelens ./code/venturelens
 COPY data ./data
 COPY artifacts ./artifacts

@@ -1,5 +1,5 @@
 {
-  "design": "expanding window by target label year: train <= y-2, validation y-1, test y",
+  "design": "测试窗取基线年报披露自然年 y。验证窗从 y−2 年元旦起至测试前，训练使用更早披露。训练和验证的标签必须分别严格早于验证和测试起点，同日也剔除。只评价冻结日前已观察的前瞻配对。",
   "features": [
     "log_revenue",
     "log_assets",
@@ -8,345 +8,477 @@
   "folds": [
     {
       "task": "regression",
-      "target_year": 2022,
-      "status": "failed",
-      "reason": "训练参数预算不足"
+      "baseline_year": 2022,
+      "validation_start": "2020-01-01",
+      "test_start": "2022-01-01",
+      "purged": 301,
+      "future": 660,
+      "classes": {},
+      "companies": 366,
+      "status": "insufficient",
+      "reason": "训练样本/参数预算不足",
+      "train_n": 0,
+      "train_label_max": null,
+      "validation_n": 143,
+      "validation_label_max": "2021-12-23",
+      "test_n": 270,
+      "test_label_max": "2026-02-06"
+    },
+    {
+      "task": "classification",
+      "baseline_year": 2022,
+      "validation_start": "2020-01-01",
+      "test_start": "2022-01-01",
+      "purged": 301,
+      "future": 660,
+      "classes": {
+        "train": {
+          "0": 0,
+          "1": 0
+        },
+        "validation": {
+          "0": 126,
+          "1": 17
+        },
+        "test": {
+          "0": 238,
+          "1": 32
+        }
+      },
+      "companies": 366,
+      "status": "insufficient",
+      "reason": "训练样本/参数预算不足、train少数类<40、validation少数类<20",
+      "train_n": 0,
+      "train_label_max": null,
+      "validation_n": 143,
+      "validation_label_max": "2021-12-23",
+      "test_n": 270,
+      "test_label_max": "2026-02-06"
     },
     {
       "task": "regression",
-      "target_year": 2023,
+      "baseline_year": 2023,
+      "validation_start": "2021-01-01",
+      "test_start": "2023-01-01",
+      "purged": 427,
+      "future": 412,
+      "classes": {},
+      "companies": 444,
+      "status": "insufficient",
+      "reason": "训练样本/参数预算不足",
+      "train_n": 99,
+      "train_label_max": "2020-12-30",
+      "validation_n": 188,
+      "validation_label_max": "2022-12-28",
+      "test_n": 247,
+      "test_label_max": "2026-05-04"
+    },
+    {
+      "task": "classification",
+      "baseline_year": 2023,
+      "validation_start": "2021-01-01",
+      "test_start": "2023-01-01",
+      "purged": 427,
+      "future": 412,
+      "classes": {
+        "train": {
+          "0": 86,
+          "1": 14
+        },
+        "validation": {
+          "0": 152,
+          "1": 36
+        },
+        "test": {
+          "0": 223,
+          "1": 24
+        }
+      },
+      "companies": 445,
+      "status": "insufficient",
+      "reason": "训练样本/参数预算不足、train少数类<40",
+      "train_n": 100,
+      "train_label_max": "2020-12-30",
+      "validation_n": 188,
+      "validation_label_max": "2022-12-28",
+      "test_n": 247,
+      "test_label_max": "2026-05-04"
+    },
+    {
+      "task": "regression",
+      "baseline_year": 2024,
+      "validation_start": "2022-01-01",
+      "test_start": "2024-01-01",
+      "purged": 459,
+      "future": 209,
+      "classes": {},
+      "companies": 543,
       "status": "evaluated",
+      "reason": "",
       "train_n": 243,
-      "validation_n": 191,
-      "test_n": 265,
-      "test_companies": 265
+      "train_label_max": "2021-12-23",
+      "validation_n": 259,
+      "validation_label_max": "2023-12-20",
+      "test_n": 201,
+      "test_label_max": "2026-08-14",
+      "ranges": {
+        "train": {
+          "n": 243,
+          "companies": 198,
+          "baseline_min": "2019-03-25 00:00:00",
+          "baseline_max": "2020-12-30 00:00:00",
+          "label_max": "2021-12-23 00:00:00"
+        },
+        "validation": {
+          "n": 259,
+          "companies": 259,
+          "baseline_min": "2022-01-07 00:00:00",
+          "baseline_max": "2022-12-13 00:00:00",
+          "label_max": "2023-12-20 00:00:00"
+        },
+        "test": {
+          "n": 201,
+          "companies": 201,
+          "baseline_min": "2024-01-31 00:00:00",
+          "baseline_max": "2024-12-19 00:00:00",
+          "label_max": "2026-08-14 00:00:00"
+        }
+      },
+      "preprocessing": {
+        "mean": {
+          "log_revenue": 8.972631547209852,
+          "log_assets": 11.84579823013284,
+          "profitable_t": 0.1111111111111111
+        },
+        "std": {
+          "log_revenue": 5.790197214381273,
+          "log_assets": 3.183694500227492,
+          "profitable_t": 0.31426968052735443
+        },
+        "ranges": {
+          "log_revenue": [
+            0.0,
+            16.70646242534217
+          ],
+          "log_assets": [
+            0.0,
+            18.49837300842028
+          ],
+          "profitable_t": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "threshold": null
+    },
+    {
+      "task": "classification",
+      "baseline_year": 2024,
+      "validation_start": "2022-01-01",
+      "test_start": "2024-01-01",
+      "purged": 459,
+      "future": 209,
+      "classes": {
+        "train": {
+          "0": 213,
+          "1": 31
+        },
+        "validation": {
+          "0": 228,
+          "1": 31
+        },
+        "test": {
+          "0": 181,
+          "1": 20
+        }
+      },
+      "companies": 544,
+      "status": "insufficient",
+      "reason": "train少数类<40",
+      "train_n": 244,
+      "train_label_max": "2021-12-23",
+      "validation_n": 259,
+      "validation_label_max": "2023-12-20",
+      "test_n": 201,
+      "test_label_max": "2026-08-14"
     },
     {
       "task": "regression",
-      "target_year": 2024,
+      "baseline_year": 2025,
+      "validation_start": "2023-01-01",
+      "test_start": "2025-01-01",
+      "purged": 497,
+      "future": 0,
+      "classes": {},
+      "companies": 627,
       "status": "evaluated",
+      "reason": "",
       "train_n": 434,
-      "validation_n": 265,
-      "test_n": 243,
-      "test_companies": 243
+      "train_label_max": "2022-12-28",
+      "validation_n": 233,
+      "validation_label_max": "2024-12-11",
+      "test_n": 206,
+      "test_label_max": "2026-09-28",
+      "ranges": {
+        "train": {
+          "n": 434,
+          "companies": 313,
+          "baseline_min": "2019-03-25 00:00:00",
+          "baseline_max": "2021-12-30 00:00:00",
+          "label_max": "2022-12-28 00:00:00"
+        },
+        "validation": {
+          "n": 233,
+          "companies": 233,
+          "baseline_min": "2023-01-30 00:00:00",
+          "baseline_max": "2023-12-22 00:00:00",
+          "label_max": "2024-12-11 00:00:00"
+        },
+        "test": {
+          "n": 206,
+          "companies": 206,
+          "baseline_min": "2025-02-03 00:00:00",
+          "baseline_max": "2025-12-05 00:00:00",
+          "label_max": "2026-09-28 00:00:00"
+        }
+      },
+      "preprocessing": {
+        "mean": {
+          "log_revenue": 9.301671250227892,
+          "log_assets": 12.2524567580447,
+          "profitable_t": 0.10138248847926268
+        },
+        "std": {
+          "log_revenue": 5.653131796614474,
+          "log_assets": 2.9062717729214937,
+          "profitable_t": 0.3018345233882546
+        },
+        "ranges": {
+          "log_revenue": [
+            0.0,
+            16.84812470595009
+          ],
+          "log_assets": [
+            0.0,
+            18.49837300842028
+          ],
+          "profitable_t": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "threshold": null
     },
     {
-      "task": "regression",
-      "target_year": 2025,
+      "task": "classification",
+      "baseline_year": 2025,
+      "validation_start": "2023-01-01",
+      "test_start": "2025-01-01",
+      "purged": 497,
+      "future": 0,
+      "classes": {
+        "train": {
+          "0": 367,
+          "1": 68
+        },
+        "validation": {
+          "0": 212,
+          "1": 21
+        },
+        "test": {
+          "0": 179,
+          "1": 27
+        }
+      },
+      "companies": 628,
       "status": "evaluated",
-      "train_n": 699,
-      "validation_n": 243,
-      "test_n": 205,
-      "test_companies": 204
-    },
-    {
-      "task": "classification",
-      "target_year": 2022,
-      "status": "failed",
-      "reason": "训练参数预算不足"
-    },
-    {
-      "task": "classification",
-      "target_year": 2023,
-      "status": "failed",
-      "reason": "train分类少数类预算不足"
-    },
-    {
-      "task": "classification",
-      "target_year": 2024,
-      "status": "evaluated",
+      "reason": "",
       "train_n": 435,
-      "validation_n": 265,
-      "test_n": 243,
-      "test_companies": 243
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "status": "evaluated",
-      "train_n": 700,
-      "validation_n": 243,
-      "test_n": 205,
-      "test_companies": 204
+      "train_label_max": "2022-12-28",
+      "validation_n": 233,
+      "validation_label_max": "2024-12-11",
+      "test_n": 206,
+      "test_label_max": "2026-09-28",
+      "ranges": {
+        "train": {
+          "n": 435,
+          "companies": 314,
+          "baseline_min": "2019-03-25 00:00:00",
+          "baseline_max": "2021-12-30 00:00:00",
+          "label_max": "2022-12-28 00:00:00"
+        },
+        "validation": {
+          "n": 233,
+          "companies": 233,
+          "baseline_min": "2023-01-30 00:00:00",
+          "baseline_max": "2023-12-22 00:00:00",
+          "label_max": "2024-12-11 00:00:00"
+        },
+        "test": {
+          "n": 206,
+          "companies": 206,
+          "baseline_min": "2025-02-03 00:00:00",
+          "baseline_max": "2025-12-05 00:00:00",
+          "label_max": "2026-09-28 00:00:00"
+        }
+      },
+      "preprocessing": {
+        "mean": {
+          "log_revenue": 9.294015781635808,
+          "log_assets": 12.247857695065271,
+          "profitable_t": 0.10114942528735632
+        },
+        "std": {
+          "log_revenue": 5.648881992543512,
+          "log_assets": 2.90450998788568,
+          "profitable_t": 0.30152648150932587
+        },
+        "ranges": {
+          "log_revenue": [
+            0.0,
+            16.84812470595009
+          ],
+          "log_assets": [
+            0.0,
+            18.49837300842028
+          ],
+          "profitable_t": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "threshold": 0.2
     }
   ],
   "metrics": [
     {
+      "baseline_year": 2024,
       "task": "regression",
-      "target_year": 2023,
-      "n": 265,
-      "companies": 265,
       "estimator": "model",
       "metric": "log_r2",
-      "value": 0.7163263255455596
+      "value": 0.6158255280676808,
+      "n": 201,
+      "companies": 201
     },
     {
+      "baseline_year": 2024,
       "task": "regression",
-      "target_year": 2023,
-      "n": 265,
-      "companies": 265,
       "estimator": "model",
       "metric": "usd_mae",
-      "value": 1268721.127066545
+      "value": 1184058.5761420701,
+      "n": 201,
+      "companies": 201
     },
     {
+      "baseline_year": 2024,
       "task": "regression",
-      "target_year": 2023,
-      "n": 265,
-      "companies": 265,
       "estimator": "baseline",
       "metric": "log_r2",
-      "value": 0.6441304637801111
+      "value": 0.5388513861551204,
+      "n": 201,
+      "companies": 201
     },
     {
+      "baseline_year": 2024,
       "task": "regression",
-      "target_year": 2023,
-      "n": 265,
-      "companies": 265,
       "estimator": "baseline",
       "metric": "usd_mae",
-      "value": 1093264.931924528
+      "value": 812277.8384577113,
+      "n": 201,
+      "companies": 201
     },
     {
+      "baseline_year": 2025,
       "task": "regression",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "model",
       "metric": "log_r2",
-      "value": 0.6488239919784096
+      "value": 0.77021973942653,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "regression",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "model",
       "metric": "usd_mae",
-      "value": 933371.101128314
+      "value": 1413047.8271501204,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "regression",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "baseline",
       "metric": "log_r2",
-      "value": 0.6066089894961778
+      "value": 0.7476979398208307,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "regression",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "baseline",
       "metric": "usd_mae",
-      "value": 897036.114074074
+      "value": 1099667.2421844655,
+      "n": 206,
+      "companies": 206
     },
     {
-      "task": "regression",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model",
-      "metric": "log_r2",
-      "value": 0.6272816604346392
-    },
-    {
-      "task": "regression",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model",
-      "metric": "usd_mae",
-      "value": 1085411.4415147002
-    },
-    {
-      "task": "regression",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "baseline",
-      "metric": "log_r2",
-      "value": 0.5399785491528717
-    },
-    {
-      "task": "regression",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "baseline",
-      "metric": "usd_mae",
-      "value": 805114.2736585364
-    },
-    {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "model",
       "metric": "roc_auc",
-      "value": 0.7307692307692308
+      "value": 0.7188081936685288,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "model",
       "metric": "brier",
-      "value": 0.08050809556581616
+      "value": 0.09720731499487024,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "baseline",
       "metric": "roc_auc",
-      "value": 0.5
+      "value": 0.5,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "baseline",
       "metric": "brier",
-      "value": 0.08666630782806407
+      "value": 0.11452690907085235,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "current_state_rule",
       "metric": "roc_auc",
-      "value": 0.6433566433566434
+      "value": 0.6785640388992344,
+      "n": 206,
+      "companies": 206
     },
     {
+      "baseline_year": 2025,
       "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
       "estimator": "current_state_rule",
       "metric": "brier",
-      "value": 0.12757201646090535
-    },
-    {
-      "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
-      "estimator": "model_same_state_subset",
-      "metric": "roc_auc",
-      "value": 0.7307692307692308
-    },
-    {
-      "task": "classification",
-      "target_year": 2024,
-      "n": 243,
-      "companies": 243,
-      "estimator": "model_same_state_subset",
-      "metric": "brier",
-      "value": 0.08050809556581616
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model",
-      "metric": "roc_auc",
-      "value": 0.6181081081081081
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model",
-      "metric": "brier",
-      "value": 0.08356749819158779
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "baseline",
-      "metric": "roc_auc",
-      "value": 0.5
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "baseline",
-      "metric": "brier",
-      "value": 0.09009457441513194
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "current_state_rule",
-      "metric": "roc_auc",
-      "value": 0.6256756756756757
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "current_state_rule",
-      "metric": "brier",
-      "value": 0.11219512195121951
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model_same_state_subset",
-      "metric": "roc_auc",
-      "value": 0.6181081081081081
-    },
-    {
-      "task": "classification",
-      "target_year": 2025,
-      "n": 205,
-      "companies": 204,
-      "estimator": "model_same_state_subset",
-      "metric": "brier",
-      "value": 0.08356749819158779
+      "value": 0.12135922330097088,
+      "n": 206,
+      "companies": 206
     }
-  ],
-  "summary": {
-    "regression": {
-      "folds": [
-        2023,
-        2024,
-        2025
-      ],
-      "model_log_r2_mean": 0.6641439926528695,
-      "model_usd_mae_mean": 1095834.556569853,
-      "baseline_log_r2_mean": 0.5969060008097201,
-      "baseline_usd_mae_mean": 931805.1065523796
-    },
-    "classification": {
-      "folds": [
-        2024,
-        2025
-      ],
-      "model_roc_auc_mean": 0.6744386694386695,
-      "model_brier_mean": 0.08203779687870197,
-      "baseline_roc_auc_mean": 0.5,
-      "baseline_brier_mean": 0.08838044112159801,
-      "current_state_rule_roc_auc_mean": 0.6345161595161596,
-      "current_state_rule_brier_mean": 0.11988356920606244
-    }
-  }
+  ]
 }

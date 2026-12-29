@@ -172,6 +172,8 @@ def fit_task(samples,task,features,variant='complete_case',impute=False,winsor=F
     overlap=set(tr.cik)&set(te.cik)
     diagnostics['train_test_overlapping_companies']=len(overlap)
     diagnostics['split_ranges']={name:{'n':len(part),'companies':int(part.cik.nunique()),'baseline_min':str(part.filing_date.min()),'baseline_max':str(part.filing_date.max()),'label_max':str(part.label_date.max())} for name,part in [('train',tr),('validation',va),('test',te)]}
+    if not save:
+        diagnostics['preprocessing'] = {k: state[k] for k in ('mean', 'std', 'ranges')}
     if save:
         write_json(ARTIFACTS/f'{task}_parameters.json',state)
         write_json(ARTIFACTS/f'{task}_diagnostics.json',diagnostics)
@@ -261,9 +263,12 @@ def compare_previous_model(samples):
     write_csv(ARTIFACTS/'model_simplification_comparison.csv',pd.DataFrame(rows,columns=columns))
 
 
-def predict_saved(frame,state):
+def linear_saved(frame,state):
     x=transform(frame,state)
     beta=np.asarray(state['coefficients'])
-    linear=beta[0]+np.asarray(x)@beta[1:]
+    return beta[0]+np.asarray(x)@beta[1:]
+
+def predict_saved(frame,state):
+    linear=linear_saved(frame,state)
     if state['task']=='regression': return np.maximum(0,np.expm1(np.clip(linear,-700,700)))
     return 1/(1+np.exp(-np.clip(linear,-700,700)))
