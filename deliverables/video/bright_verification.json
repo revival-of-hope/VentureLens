@@ -1,0 +1,48 @@
+{
+  "../VentureLens_Bright.mp4": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "duration": "255.000000",
+        "nb_frames": "7650"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "255.000000",
+        "nb_frames": "11955"
+      }
+    ],
+    "video_stream_unchanged": true,
+    "levels": [
+      "mean_volume: -16.1 dB",
+      "max_volume: -1.7 dB"
+    ],
+    "silence": 0
+  },
+  "../VentureLens_Bright_Small.mp4": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "duration": "255.000000",
+        "nb_frames": "7650"
+      },
+      {
+        "codec_name": "aac",
+        "duration": "255.000000",
+        "nb_frames": "11955"
+      }
+    ],
+    "video_stream_unchanged": true,
+    "levels": [
+      "mean_volume: -16.1 dB",
+      "max_volume: -1.7 dB"
+    ],
+    "silence": 0
+  }
+}

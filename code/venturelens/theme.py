@@ -12,7 +12,49 @@ export default function({setStateValue, data}) {
     const changed = () => setStateValue('narrow', query.matches);
     if (query.matches !== data) changed();
     query.addEventListener('change', changed);
-    return () => query.removeEventListener('change', changed);
+    // Streamlit can replay the initial camera on a Plotly dragmode relayout.
+    // Change only the active scene's interaction mode, leaving reset buttons native.
+    function switchTool(event) {
+        const button = event.target.closest?.('.modebar-btn[data-attr="scene.dragmode"]');
+        const mode = button?.dataset.val;
+        if (!['zoom', 'pan', 'orbit', 'turntable'].includes(mode)) return;
+        const graph = button.closest('.js-plotly-plot');
+        const layout = graph?._fullLayout;
+        const scene = layout?.scene?._scene;
+        // Fall back to Plotly's own handler if its internal API changes.
+        if (!scene?.updateFx || !scene.getCamera || !scene.setViewport ||
+            !scene.camera?.view?.setMode || !scene.camera.view.flush ||
+            !scene.camera.view.lastT || !scene.camera.view.recalcMatrix ||
+            !layout._modeBar?.updateActiveButton || !graph.layout?.scene) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const camera = scene.getCamera();
+        graph.layout.scene.dragmode = layout.scene.dragmode = mode;
+        if (mode === 'turntable' || mode === 'orbit') {
+            // camera.mode schedules a 500 ms upright animation for turntable.
+            // Switch controllers directly and keep the current pivot and roll.
+            if (scene.camera.mode !== mode) {
+                const view = scene.camera.view;
+                view.setMode(mode);
+                scene.setViewport({camera, aspectratio: layout.scene.aspectratio});
+                // The next render samples a delayed timestamp. Discard frames
+                // from the previously inactive controller before that sample.
+                const now = view.lastT();
+                view.flush(now);
+                view.recalcMatrix(now);
+            }
+            scene.camera.keyBindingMode = 'rotate';
+        } else {
+            scene.updateFx(mode, layout.scene.hovermode);
+        }
+        layout.scene.camera = graph.layout.scene.camera = camera;
+        layout._modeBar.updateActiveButton(button);
+    }
+    document.addEventListener('click', switchTool, true);
+    return () => {
+        document.removeEventListener('click', switchTool, true);
+        query.removeEventListener('change', changed);
+    };
 }
 """)
 

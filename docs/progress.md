@@ -37,3 +37,15 @@
 - 执行 `python -X utf8 code/venturelens_cli.py verify`，9 项检查通过。数据共 6,472,917 字节，4,971 个公司财年，1,375 条前瞻配对。两项正式测试各 226 条，涉及 219 家企业。
 - 将 `rolling_validation.main()` 的输出路径设为临时目录，使用冻结样本重算。CSV 和 JSON 的 14 条指标在浮点容差内一致，Markdown 逐字一致。回归 2024、2025 年和分类 2025 年通过门槛，其余 5 个窗口样本不足。未改动正式模型或数据。
 - 本轮验证在本地执行。合并前仍需核对 GitHub 上的分支状态。
+
+## Video Abstract · 四页三维版
+
+使用本地 4795981 版本，在 8539 端口采集四页浏览器画面。未替换原有交付素材。SEC 来源页以原始表格字段和编号复排。云端旁白传输未获自动审批，使用 Windows 本机康康男声。独立视频工程在 deliverables/video/video_source，逐句配音 76 段，实机交互关键帧与 Python 透视投影组成 52 个镜头。首版公式有字体缺字，已修正并检查成片抽帧。
+
+在源工程运行 data.py 核对两项模型各 226 条测试预测与 GoSun 情景输出。mix.py 合成音频及字幕，render.py 生成视频，verify.py 使用 FFprobe 和 FFmpeg 完整核验。高清与压缩版均为 255 秒、30 fps、7650 帧，H.264/AAC。全片解码通过，无检测到的黑屏及 1.5 秒以上静音。片尾二维码从视频帧解出 PR #2。正式模型和冻结数据没有改写。未发布到课程平台或远端。
+
+### 3D 工具切换保留视角
+在 theme.py 的共享视口组件中仅处理 Plotly 的四种场景拖动模式，保留原生复位。用本地 Chrome 执行 node tmp/camera.cjs，在数据探索和 OLS 页核对拖动后切换工具时 eye、center、up 到小数点后四位均一致，OLS 工具栏复位恢复初始位置。依赖当前 Plotly 场景接口，接口缺失时回退原生处理。运行 python -X utf8 -m pytest code/tests -q --tb=short --basetemp=tmp/pytest-camera，75 项通过。未改数据与模型。
+
+### 修复旋转模式切换时的短暂回弹
+在共享 3D 工具切换逻辑中绕过转台的 500 ms 自动摆正，切换后清理旧控制器插值历史。Chrome 运行 node tmp/camera.cjs，对 OLS 每次切换后 800 ms 逐帧采样视图矩阵，自由旋转、转台、缩放、平移之间切换的最大元素偏差为 1.34e-15 以内，手动复位正常。python -X utf8 -m pytest code/tests -q --tb=short --basetemp=tmp/cam-regression 通过 75 项。数据与模型未修改。

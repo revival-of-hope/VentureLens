@@ -1,0 +1,143 @@
+{
+  "source_commit": "4795981",
+  "tts": "Microsoft Kangkang (offline SAPI)",
+  "music": "Sound instrumental, 80s, crossfaded",
+  "website": "Streamlit 1920x1080 + Plotly WebGL frame sequence and selected UI states",
+  "geometry": "Perspective projection of frozen model grids and observations, software renderer",
+  "cues": 76,
+  "model_reproduction": "data.py: both test predictions checked with np.allclose; 226 each",
+  "GoSun": {
+    "original": [
+      938878.69,
+      0.15797048
+    ],
+    "scenario": [
+      1336671.33,
+      0.42857118
+    ]
+  },
+  "files": {
+    "VentureLens_Video_Abstract.mp4": {
+      "size": 56070734,
+      "sha256": "a12eddb1e1fe52373b43ddab45db3194476b4409c7453bd92433b3909e6f791e",
+      "duration": 255.0,
+      "video": [
+        1920,
+        1080,
+        "30/1",
+        "h264"
+      ],
+      "audio": [
+        "aac",
+        "48000"
+      ],
+      "decoded_frames": 7650,
+      "luma_range": [
+        43.0851,
+        173.596
+      ],
+      "black_intervals": 0,
+      "silence_over_1_5s": 0,
+      "audio_levels": [
+        "mean_volume: -15.9 dB",
+        "max_volume: -1.1 dB"
+      ]
+    },
+    "VentureLens_Video_Abstract_Small.mp4": {
+      "size": 11976004,
+      "sha256": "c0f0df89d7a6f813d2d5e6aa431c9e372bb733c5aeadf4641c6a68be19ff4d84",
+      "duration": 255.0,
+      "video": [
+        1280,
+        720,
+        "30/1",
+        "h264"
+      ],
+      "audio": [
+        "aac",
+        "48000"
+      ],
+      "decoded_frames": 7650,
+      "luma_range": [
+        43.0565,
+        173.533
+      ],
+      "black_intervals": 0,
+      "silence_over_1_5s": 0,
+      "audio_levels": [
+        "mean_volume: -15.9 dB",
+        "max_volume: -1.1 dB"
+      ]
+    }
+  },
+  "playback": {
+    "ended": true,
+    "width": 1920,
+    "height": 1080,
+    "time": 255,
+    "rate": 3,
+    "samples": [
+      0.64,
+      5.44,
+      10.17,
+      15.46,
+      20.22,
+      25.03,
+      30.59,
+      35.42,
+      40.2,
+      45.01,
+      50.54,
+      55.36,
+      60.14,
+      65.7,
+      70.49,
+      75.25,
+      80.05,
+      85.65,
+      90.39,
+      95.17,
+      100.77,
+      105.53,
+      110.33,
+      115.08,
+      120.67,
+      125.46,
+      130.25,
+      135.04,
+      140.61,
+      145.38,
+      150.15,
+      155.78,
+      160.54,
+      165.29,
+      170.11,
+      175.65,
+      180.44,
+      185.22,
+      190.03,
+      195.59,
+      200.35,
+      205.16,
+      210.77,
+      215.54,
+      220.31,
+      225.06,
+      230.68,
+      235.42,
+      240.21,
+      245.81,
+      250.65,
+      255
+    ]
+  },
+  "qr_decoded_from_251s": "https://github.com/revival-of-hope/VentureLens/pull/2",
+  "visual_review": "13 decoded frames across all 10 chapters",
+  "audio_review": "spot checks only; local synthesized Mandarin",
+  "subtitles": {
+    "count": 76,
+    "max_lines": 2,
+    "max_chars_per_line": 22,
+    "overlap": false
+  }
+}
